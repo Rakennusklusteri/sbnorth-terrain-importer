@@ -37,3 +37,14 @@ class Lifecycle(unittest.TestCase):
     def test_capacity(self):
         with self.assertRaises(OSError):
             Store(self.root,2**64)
+
+    def test_derivatives(self):
+        import numpy as np
+        from reference import gradient
+        z=np.arange(100,dtype=float).reshape(10,10)
+        z[5,5]=np.nan
+        rasters=gradient(z,5,315,45,True,(0,100))
+        for rgba in rasters.values():
+            self.assertEqual(rgba[3,5,5],0)
+            self.assertEqual(rgba[3,2,2],255)
+        self.assertTrue((rasters['slope'][:,2,2]==rasters['slope'][:,2,3]).all())
