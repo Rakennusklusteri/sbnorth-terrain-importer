@@ -5,3 +5,9 @@
 !spatial.html
 !Viewer.Containerfile
 !Spatial.Containerfile
+!navigation.js
+!*.py
+!*.Containerfile
+!*.js
+!*.html
+!Containerfile

@@ -34,7 +34,7 @@
     try {
       unload();
       const [x,y,z] = project.origin;
-      anchor = {o:{x,y,z}};
+      anchor = {o:{x,y,z},vertical:project.vertical,crs:project.horizontal};
       modelRoot.rotation.set(-Math.PI/2,0,0);
       currentName = project.id;
       for (const file of files) {
@@ -47,6 +47,7 @@
         root.rotationQuaternion = null;
         root.scaling.set(1,1,1);
         root.rotation.set(Math.PI/2,0,0);
+        result.meshes.filter(m=>m.getTotalVertices()).forEach(m=>m.metadata={dtm:true});
         importedMeshes.push(...result.meshes);
         modelMeshes.push(...result.meshes.filter(m => m.getTotalVertices()));
       }

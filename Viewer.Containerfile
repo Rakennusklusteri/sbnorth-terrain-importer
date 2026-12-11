@@ -1,3 +1,7 @@
 FROM localhost/sbnorth/viewer:0.3-test7.3
-COPY viewer.js /tmp/viewer.js
-RUN cd /usr/share/nginx/html && grep -q 'engine.runRenderLoop' index.html && sed -i '/engine.runRenderLoop/r /tmp/viewer.js' index.html && grep -q openTerrain index.html
+COPY navigation.js viewer.js /tmp/
+RUN cd /usr/share/nginx/html && grep -q 'No Gaussian center found' index.html && \
+    sed -i '/No Gaussian center found/i if(referencePick(ray,best,depth))return;' index.html && \
+    sed -i '/engine.runRenderLoop/r /tmp/navigation.js' index.html && \
+    sed -i '/engine.runRenderLoop/r /tmp/viewer.js' index.html && \
+    sed -i 's|"/lib/|"./lib/|g;s|/datasets/|./datasets/|g' index.html && grep -q openTerrain index.html
