@@ -48,3 +48,12 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(rgba[3,5,5],0)
             self.assertEqual(rgba[3,2,2],255)
         self.assertTrue((rasters['slope'][:,2,2]==rasters['slope'][:,2,3]).all())
+
+    def test_hierarchy(self):
+        from contours import classify
+        for z,kind in [(0,'index'),(25,'index'),(125,'index'),(105,'standard'),
+                       (107.5,'auxiliary'),(108,'fine'),(108.5,'fine'),(110,'standard')]:
+            for sign in (-1,1):
+                self.assertEqual(classify(sign*z)[0],kind)
+        with self.assertRaises(ValueError):
+            classify(2.51)
