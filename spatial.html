@@ -1,0 +1,50 @@
+<details open style="padding:1em;border:1px solid #7998ab">
+<summary>Maastoaineiston tuonti · MML</summary>
+<p>Valitse kansiot luettelointia varten. Tiedostot pysyvät koneellasi.
+Käynnistä käsittely PowerShellissä valitsemalla vastaavat Windows-polut.</p>
+<label>Lähdekansio <input type="file" webkitdirectory multiple id="mmlSource"></label>
+<output id="mmlInfo"></output>
+<label>Kohdekansio <input type="file" webkitdirectory multiple id="mmlDest"></label>
+<label>Alue E₁ N₁ E₂ N₂ <input id="mmlArea" placeholder="307700 6671700 308300 6672300"></label>
+<label>Ruudun koko (m) <input id="mmlTile" type="number" value="1500"></label>
+<label>Maastopisteväli (m) <input id="mmlStep" type="number" value="5"></label>
+<button type="button" id="mmlPlan">Luo komento</button>
+<pre id="mmlCmd"></pre>
+<label>Avaa loki tai manifest.json <input type="file" id="mmlRead"></label>
+<select id="mmlLayers" multiple></select>
+<pre id="mmlStatus"></pre>
+</details>
+<script>
+(() => {
+  const ui = id => document.getElementById('mml'+id);
+  ui('Source').onchange = e => {
+    const files = [...e.target.files];
+    ui('Info').textContent = files.filter(f=>/\.la[sz]$/i.test(f.name)).length + ' pistepilveä, ' +
+      files.filter(f=>/\.(jp2|tiff?)$/i.test(f.name)).length + ' rasteria';
+  };
+  function show(m) {
+    if (m.schema !== 'sbnorth.spatial') throw Error('Virheellinen aineisto');
+    ui('Layers').replaceChildren(...m.layers.map(l => new Option(l.type+' · '+l.id,l.file)));
+    ui('Status').textContent = m.layers.length + ' tasoa · ' + m.horizontal;
+    ui('Layers').onchange = () => {
+      ui('Status').textContent = [...ui('Layers').selectedOptions].map(o=>o.value).join('\n');
+    };
+  }
+  ui('Dest').onchange = async e => {
+    const f = [...e.target.files].find(x=>x.name==='manifest.json');
+    if (f) show(JSON.parse(await f.text()));
+  };
+  ui('Read').onchange = async e => {
+    const f = e.target.files[0];
+    const text = await f.text();
+    if (f.name.endsWith('.json')) show(JSON.parse(text));
+    else ui('Status').textContent = text.trim().split('\n').slice(-5).join('\n');
+  };
+  ui('Plan').onclick = () => {
+    const a=ui('Area').value.trim();
+    if (a && !/^-?\d+( +-?\d+){3}$/.test(a)) return ui('Cmd').textContent='Tarkista alue';
+    const options='--tile '+Number(ui('Tile').value)+' --step '+Number(ui('Step').value)+(a?' --aoi '+a:'');
+    ui('Cmd').textContent=".\\import.ps1 -Source (Read-Host 'Lähde') -Destination (Read-Host 'Kohde') -Options '"+options+"'";
+  };
+})();
+</script>

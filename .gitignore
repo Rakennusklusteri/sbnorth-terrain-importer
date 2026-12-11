@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local artifacts
+audit/
+*.laz
+*.las
+*.jp2
+*.glb
+*.tif
+*.ply
+*.splat
+*.tar
+*.log
