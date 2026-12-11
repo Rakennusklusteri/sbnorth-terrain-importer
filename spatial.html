@@ -10,6 +10,28 @@ Käynnistä käsittely PowerShellissä valitsemalla vastaavat Windows-polut.</p>
 <label>Maastopisteväli (m) <input id="mmlStep" type="number" value="5"></label>
 <button type="button" id="mmlPlan">Luo komento</button>
 <pre id="mmlCmd"></pre>
+<fieldset><legend>Johdannaisten muodostus · vaatii laskennan</legend>
+<label>Ortokuva <select id="mmlMode"><option value="balance">Tasattu</option><option value="original">Alkuperäinen</option><option value="histogram">Sovita histogrammin kvantiilit</option></select></label>
+<label>Voimakkuus <input id="mmlStrength" type="number" min="0" max="1" step=".05" value=".65"></label>
+<label>Häivytys päällekkäisyydessä (m) <input id="mmlBlend" type="number" min="0" max="500" value="0"></label>
+<label><input type="checkbox" id="mmlHill" checked> Rinnevarjostus</label>
+<label>Atsimuutti <input id="mmlAz" type="number" value="315"></label>
+<label>Auringon korkeus <input id="mmlAlt" type="number" value="45"></label>
+<label><input type="checkbox" id="mmlMulti"> Monisuuntainen valaistus</label>
+<label><input type="checkbox" id="mmlElevation" checked> Korkeusvärit</label>
+<label><input type="checkbox" id="mmlSlope" checked> Kaltevuus</label>
+<label><input type="checkbox" id="mmlContours" checked> Korkeuskäyrät 25 / 5 / 2,5 m</label>
+<label><input type="checkbox" id="mmlFine"> Lisäksi 0,5 m (ei tarkkuuslupaus)</label>
+<label><input type="checkbox" id="mmlVeg" checked> Kasvillisuus</label>
+<label>Väritys <select id="mmlColor"><option value="rgb">Ortokuva (valittu käsittely)</option><option value="original">LAZ RGB</option><option value="class">Luokka</option><option value="height">Korkeus maanpinnasta</option><option value="intensity">Intensiteetti</option></select></label>
+<label>Joka n:s piste <input id="mmlStride" type="number" min="1" value="20"></label>
+<label>Koko (m) <input id="mmlScale" type="number" step=".05" value=".65"></label>
+<label>Peittävyys <input id="mmlOpacity" type="number" step=".05" value=".85"></label>
+<label>Muisti (GiB) <input id="mmlRam" type="number" min="2" max="16" value="6"></label>
+<label>Suorittimet <input id="mmlCPU" type="number" min="1" max="6" value="4"></label>
+<p>Poistetut valinnat poistavat vastaavat luodut tiedostot. Näkyvyyttä voi muuttaa katselimessa ilman laskentaa.</p>
+<button type="button" id="mmlRefresh">Luo päivityskomento</button><pre id="mmlUpdate"></pre>
+</fieldset>
 <label>Avaa loki tai manifest.json <input type="file" id="mmlRead"></label>
 <select id="mmlLayers" multiple></select>
 <pre id="mmlStatus"></pre>
@@ -39,6 +61,16 @@ Käynnistä käsittely PowerShellissä valitsemalla vastaavat Windows-polut.</p>
     const text = await f.text();
     if (f.name.endsWith('.json')) show(JSON.parse(text));
     else ui('Status').textContent = text.trim().split('\n').slice(-5).join('\n');
+  };
+  ui('Refresh').onclick=()=>{
+    const v=k=>Number(ui(k).value), yes=k=>ui(k).checked;
+    const layers=['Hill','Elevation','Slope'].filter(yes).map(k=>k.toLowerCase()).join(' ');
+    const options=['--mode',ui('Mode').value,'--strength',v('Strength'),'--blend',v('Blend'),
+      '--az',v('Az'),'--alt',v('Alt'),'--color',ui('Color').value,'--opacity',v('Opacity'),
+      '--scale',v('Scale'),yes('Multi')?'--multi':'','--derive',layers].join(' ');
+    ui('Update').textContent=".\\refresh.ps1 -Source (Read-Host 'Lähde') -Project (Read-Host 'Projekti') -Options '"+options+
+      "' -MemoryGiB "+v('Ram')+' -CPUs '+v('CPU')+' -Stride '+v('Stride')+
+      (yes('Contours')?(yes('Fine')?' -Fine':''):' -NoContours')+(yes('Veg')?'':' -NoVegetation');
   };
   ui('Plan').onclick = () => {
     const a=ui('Area').value.trim();

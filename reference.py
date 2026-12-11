@@ -54,7 +54,23 @@ def surface(path,m,model,box,n,blend):
 
 
 def build(s,a,stack):
+    # Normalize numeric and unordered options before computing dependency keys.
+    for field in ('az','alt','blend'):
+        value=getattr(a,field)
+        if int(value)==value:
+            setattr(a,field,int(value))
+    a.derive=[k for k in ('slope','hill','elevation') if k in a.derive]
     s.verify_base()
+    # Recover previously published keys after interrupted equivalent regeneration.
+    existing=s.files.get('reference.json')
+    if existing and (ROOT/'reference.json').exists() and sha(ROOT/'reference.json')==existing['sha256']:
+        published=json.loads((ROOT/'reference.json').read_bytes())
+        for tile in published['layers']:
+            for rec in tile['surfaces'].values():
+                cached=s.files.get(rec['file'])
+                if cached and cached['sha256']==rec['sha256']:
+                    cached['key']=rec['key']
+        s.save()
     settings=s.project['settings']
     tiles=[dict(x) for x in s.base['layers'] if x['type']=='terrain']
     if a.tile:

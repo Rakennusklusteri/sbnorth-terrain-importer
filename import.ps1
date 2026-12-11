@@ -13,13 +13,13 @@ foreach ($dir in @($Source,$Destination)) {
 if ($Options -match '[^a-z0-9 -]' -or $Options -match '--dem') {throw 'Use -Dem for a relative DTM path'}
 if ($Dem -and ([IO.Path]::IsPathRooted($Dem) -or $Dem.Split('/') -contains '..')) {throw 'Expected relative DTM path'}
 if (!(Test-Path -LiteralPath $Source -PathType Container)) {throw 'Source directory missing'}
-$image='localhost/sbnorth/terrain-importer:0.1.0'
+$image='localhost/sbnorth/terrain-importer:0.2.1'
 $id=podman image inspect --format '{{.Id}}' $image
 if ($LASTEXITCODE) {throw "Build image first"}
 $engine=(Get-FileHash (Join-Path $PSScriptRoot 'terrain.py')).Hash.ToLowerInvariant()
 if (Test-Path "$Destination\project.json") {
     $old=Get-Content -Raw -LiteralPath "$Destination\project.json" | ConvertFrom-Json
-    if ($old.settings.software -ne $engine) {throw 'Project uses a different engine'}
+    if ($old.settings.software -ne $engine -and $Options -notmatch '(^| )--update( |$)') {throw 'Project uses a different engine'}
 }
 [IO.Directory]::CreateDirectory($Destination) | Out-Null
 $flags=@($Options.Split(' ') | Where-Object {$_})

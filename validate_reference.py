@@ -21,6 +21,8 @@ assert doc['origin']==s.project['origin']
 counts={}
 edges={}
 matches=0
+from verify_contours import verify
+verify(root)
 with ExitStack() as stack, rio.Env(GDAL_PAM_ENABLED='NO',GDAL_CACHEMAX=268435456):
     m=Mosaic(Path('/input'),doc['inputs'],stack)
     model=doc['quality']['radiometry']

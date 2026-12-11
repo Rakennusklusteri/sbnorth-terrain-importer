@@ -74,7 +74,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(m["quality"]["clouds"]["4/source.laz"]["missing_rgb"],16)
         with (self.out/"clouds/1/2-ground.laz").open("ab") as f:
             f.write(b"corruption")
-        with self.assertRaisesRegex(ValueError,"corrupted"):
+        with self.assertRaisesRegex(ValueError,"Protected"):
             self.process()
 
     def test_overlap_priority(self):
@@ -92,6 +92,27 @@ class Workflow(unittest.TestCase):
             f.crs="EPSG:4326"
         with self.assertRaises(ValueError):
             inventory(self.root,None)
+
+    def test_dependency_changes(self):
+        first=self.process()
+        mine=self.out/'clouds/0/imported.laz'
+        mine.write_bytes(b'owner')
+        self.args.update=True
+        dtm=self.out/'dtm.tif'
+        stamp=dtm.stat().st_mtime_ns
+        with rio.open(self.root/'4/img.tif','r+') as f:
+            f.write(np.full((3,4,4),33,'u1'))
+        self.process()
+        self.assertEqual(stamp,dtm.stat().st_mtime_ns)
+        cloud=self.out/'clouds/0/2-ground.laz'
+        stamp=cloud.stat().st_mtime_ns
+        self.args.step=2
+        self.assertEqual(first['origin'],self.process()['origin'])
+        self.assertEqual(stamp,cloud.stat().st_mtime_ns)
+        self.args.aoi=[4,0,8,4]
+        self.assertEqual(first['origin'],self.process()['origin'])
+        self.assertFalse(cloud.exists())
+        self.assertEqual(mine.read_bytes(),b'owner')
 
     def test_change_and_duplicate(self):
         self.process()

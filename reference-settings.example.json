@@ -1,0 +1,9 @@
+{
+  "Stride": 20,
+  "CPUs": 4,
+  "MemoryGiB": 6,
+  "Fine": false,
+  "NoVegetation": false,
+  "NoContours": false,
+  "Options": "--mode balance --strength 0.65 --blend 0 --az 315 --alt 45 --scale 0.65 --opacity 0.85 --color rgb --derive hill slope elevation"
+}

@@ -1,0 +1,4515 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:11135be5-7d6e-414c-871e-ef9cb687a9e7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T22:44:21Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "5a674c85e47e126d",
+      "type": "container",
+      "name": "localhost/sbnorth/contours:0.2.1",
+      "version": "sha256:e05c410b537ba0b63d3bc978dc01c5d2352956d1927caaef97581eaac6422959"
+    },
+    "properties": [
+      {
+        "name": "syft:image:labels:distro_id",
+        "value": "debian"
+      },
+      {
+        "name": "syft:image:labels:io.buildah.version",
+        "value": "1.46.0"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.created",
+        "value": "2025-02-11T03:21:19.148Z"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.description",
+        "value": "Rapid builds of small Conda-based containers using micromamba."
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.licenses",
+        "value": "Apache-2.0"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.revision",
+        "value": "a19699f9bb7fd9ec9759b58f9a89eb1747b89471"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.source",
+        "value": "https://github.com/mamba-org/micromamba-docker"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.title",
+        "value": "micromamba-docker"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.url",
+        "value": "https://github.com/mamba-org/micromamba-docker"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.version",
+        "value": "latest"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "9de7a405ec74b0c3",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "d96f3f6f921ddb06",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "13c547534c6e84a8",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "4af1e7376aba0c9e",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "eb17fc527b5cc9ae",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "aa2bf0d237523922",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "32315829e996b230",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "fb3da2df26536fcf",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "1ee7d84723c17606",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "cfe04570334a1210",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "a41e44f2c76a2aee",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "5de938dd99388fc8",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/adduser@3.134?arch=all&distro=debian-12.9&package-id=c02171bf930643dd",
+      "type": "library",
+      "name": "adduser",
+      "version": "3.134",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:adduser:adduser:3.134:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/adduser@3.134?arch=all&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/apt@2.6.1?arch=amd64&distro=debian-12.9&package-id=cd0a6d87e2b9c130",
+      "type": "library",
+      "name": "apt",
+      "version": "2.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:apt:apt:2.6.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/apt@2.6.1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/autocommand@2.2.2?package-id=fa849c5aa222ff98",
+      "type": "library",
+      "name": "autocommand",
+      "version": "2.2.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPLv3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:nathan_west_project:python-autocommand:2.2.2:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/autocommand@2.2.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/autocommand@2.2.2?package-id=623f81ba445369ba",
+      "type": "library",
+      "name": "autocommand",
+      "version": "2.2.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPLv3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:nathan_west_project:python-autocommand:2.2.2:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/autocommand@2.2.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/backports-tarfile@1.2.0?package-id=2eb216ca017cf73b",
+      "type": "library",
+      "name": "backports-tarfile",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-backports-tarfile:1.2.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/backports-tarfile@1.2.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/backports-tarfile@1.2.0?package-id=2bf17eb02c131897",
+      "type": "library",
+      "name": "backports-tarfile",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-backports-tarfile:1.2.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/backports-tarfile@1.2.0"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/base-files@12.4%2Bdeb12u9?arch=amd64&distro=debian-12.9&package-id=ff8d1e1653b9b20d",
+      "type": "library",
+      "name": "base-files",
+      "version": "12.4+deb12u9",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:fd7e4aae7e7b05f217bcf2d02322825c360e66c52c4c2f1b28d784d6297a1c23"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:base-files:base-files:12.4\\+deb12u9:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/base-files@12.4%2Bdeb12u9?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/base-passwd@3.6.1?arch=amd64&distro=debian-12.9&package-id=7cc4c7a70852c7fd",
+      "type": "library",
+      "name": "base-passwd",
+      "version": "3.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:base-passwd:base-passwd:3.6.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/base-passwd@3.6.1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/bash@5.2.15-2%2Bb7?arch=amd64&distro=debian-12.9&package-id=5356c86cb07da262&upstream=bash%405.2.15-2",
+      "type": "library",
+      "name": "bash",
+      "version": "5.2.15-2+b7",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-4-Clause-UC"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "Latex2e"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-NIV-1.3"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT-like"
+          }
+        },
+        {
+          "license": {
+            "name": "permissive"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:bash:bash:5.2.15-2\\+b7:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/bash@5.2.15-2%2Bb7?arch=amd64&distro=debian-12.9&upstream=bash%405.2.15-2"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=f131145b816a43ee&upstream=util-linux%402.38.1-5%2Bdeb12u3",
+      "type": "library",
+      "name": "bsdutils",
+      "version": "1:2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:bsdutils:bsdutils:1\\:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux%402.38.1-5%2Bdeb12u3"
+    },
+    {
+      "bom-ref": "bd9f161a2461a673",
+      "type": "application",
+      "name": "cli",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli:cli:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "753ea0773287325c",
+      "type": "application",
+      "name": "cli",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli:cli:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "bc6bf3c489d9f557",
+      "type": "application",
+      "name": "cli-32",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli-32:cli-32:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "9b5d0e56ed8712e0",
+      "type": "application",
+      "name": "cli-32",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli-32:cli-32:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "b99ea8a4297839d4",
+      "type": "application",
+      "name": "cli-64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli-64:cli-64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "c63d32dbebac2786",
+      "type": "application",
+      "name": "cli-64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli-64:cli-64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "c993706d67833ec7",
+      "type": "application",
+      "name": "cli-arm64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli-arm64:cli-arm64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "1146572a937f0bf8",
+      "type": "application",
+      "name": "cli-arm64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:cli-arm64:cli-arm64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/coreutils@9.1-1?arch=amd64&distro=debian-12.9&package-id=eca37691b87c0860",
+      "type": "library",
+      "name": "coreutils",
+      "version": "9.1-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-4-Clause-UC"
+          }
+        },
+        {
+          "license": {
+            "id": "FSFULLR"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-NIV-1.3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:coreutils:coreutils:9.1-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/coreutils@9.1-1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/dash@0.5.12-2?arch=amd64&distro=debian-12.9&package-id=d99eda363265247f",
+      "type": "library",
+      "name": "dash",
+      "version": "0.5.12-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:dash:dash:0.5.12-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/dash@0.5.12-2?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/debconf@1.5.82?arch=all&distro=debian-12.9&package-id=242708e27fd24140",
+      "type": "library",
+      "name": "debconf",
+      "version": "1.5.82",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:debconf:debconf:1.5.82:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/debconf@1.5.82?arch=all&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/debian-archive-keyring@2023.3%2Bdeb12u1?arch=all&distro=debian-12.9&package-id=0515c4cafc5795a4",
+      "type": "library",
+      "name": "debian-archive-keyring",
+      "version": "2023.3+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:b32aecaae84643700a33bc9ee83fa9b36938d35aa7b61b5042092eca77ddb732"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:debian-archive-keyring:debian-archive-keyring:2023.3\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/debian-archive-keyring@2023.3%2Bdeb12u1?arch=all&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/debianutils@5.7-0.5~deb12u1?arch=amd64&distro=debian-12.9&package-id=2587c3c4d8d21d21",
+      "type": "library",
+      "name": "debianutils",
+      "version": "5.7-0.5~deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "SMAIL-GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:debianutils:debianutils:5.7-0.5\\~deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/debianutils@5.7-0.5~deb12u1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/diffutils@1%3A3.8-4?arch=amd64&distro=debian-12.9&package-id=eae3581d3fe173ec",
+      "type": "library",
+      "name": "diffutils",
+      "version": "1:3.8-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "FSFAP"
+          }
+        },
+        {
+          "license": {
+            "id": "FSFULLR"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-NIV-1.3"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:diffutils:diffutils:1\\:3.8-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/diffutils@1%3A3.8-4?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/dpkg@1.21.22?arch=amd64&distro=debian-12.9&package-id=2818345ae43ed06c",
+      "type": "library",
+      "name": "dpkg",
+      "version": "1.21.22",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain-s-s-d"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:dpkg:dpkg:1.21.22:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/dpkg@1.21.22?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/e2fsprogs@1.47.0-2?arch=amd64&distro=debian-12.9&package-id=6d90e08617dae657",
+      "type": "library",
+      "name": "e2fsprogs",
+      "version": "1.47.0-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "Kazlib"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Latex2e"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:e2fsprogs:e2fsprogs:1.47.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/e2fsprogs@1.47.0-2?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/findutils@4.9.0-4?arch=amd64&distro=debian-12.9&package-id=1b6d210249e3ac45",
+      "type": "library",
+      "name": "findutils",
+      "version": "4.9.0-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "FSFAP"
+          }
+        },
+        {
+          "license": {
+            "id": "FSFULLR"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-NIV-1.3+"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:findutils:findutils:4.9.0-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/findutils@4.9.0-4?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/gcc-12-base@12.2.0-14?arch=amd64&distro=debian-12.9&package-id=c49225535b1b30db&upstream=gcc-12",
+      "type": "library",
+      "name": "gcc-12-base",
+      "version": "12.2.0-14",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gcc-12-base:gcc-12-base:12.2.0-14:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/gcc-12-base@12.2.0-14?arch=amd64&distro=debian-12.9&upstream=gcc-12"
+    },
+    {
+      "bom-ref": "pkg:pypi/gdal@3.10.3?package-id=9de25a1162295b1f",
+      "type": "library",
+      "name": "gdal",
+      "version": "3.10.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:frank_warmerdam\\,_howard_butler\\,_even_rouault_project:python-gdal:3.10.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/gdal@3.10.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/gdal@3.10.3?package-id=9a6ea3f2aa5012a1",
+      "type": "library",
+      "name": "gdal",
+      "version": "3.10.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:frank_warmerdam\\,_howard_butler\\,_even_rouault_project:python-gdal:3.10.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/gdal@3.10.3"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/gpgv@2.2.40-1.1?arch=amd64&distro=debian-12.9&package-id=bbd0ff05d4cd008c&upstream=gnupg2",
+      "type": "library",
+      "name": "gpgv",
+      "version": "2.2.40-1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "RFC-Reference"
+          }
+        },
+        {
+          "license": {
+            "name": "TinySCHEME"
+          }
+        },
+        {
+          "license": {
+            "name": "permissive"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gpgv:gpgv:2.2.40-1.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/gpgv@2.2.40-1.1?arch=amd64&distro=debian-12.9&upstream=gnupg2"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/grep@3.8-5?arch=amd64&distro=debian-12.9&package-id=22c460e1da8ba8cd",
+      "type": "library",
+      "name": "grep",
+      "version": "3.8-5",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:grep:grep:3.8-5:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/grep@3.8-5?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "889b9b6bc77f1832",
+      "type": "application",
+      "name": "gui",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui:gui:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "bd091a50b6a0e9a9",
+      "type": "application",
+      "name": "gui",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui:gui:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "2b126ef008dd3091",
+      "type": "application",
+      "name": "gui-32",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui-32:gui-32:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "c4e2e3ec289311d2",
+      "type": "application",
+      "name": "gui-32",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui-32:gui-32:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "7be39ab26010189e",
+      "type": "application",
+      "name": "gui-64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui-64:gui-64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "4c3ee08b2f561c51",
+      "type": "application",
+      "name": "gui-64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui-64:gui-64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "15f9f47bd378be36",
+      "type": "application",
+      "name": "gui-arm64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui-arm64:gui-arm64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "526e006588f9d2e3",
+      "type": "application",
+      "name": "gui-arm64",
+      "version": "UNKNOWN",
+      "cpe": "cpe:2.3:a:gui-arm64:gui-arm64:*:*:*:*:*:*:*:*"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/gzip@1.12-1?arch=amd64&distro=debian-12.9&package-id=aa527ab8cb576b14",
+      "type": "library",
+      "name": "gzip",
+      "version": "1.12-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "FSF-manpages"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-1.3+-no-invariant"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gzip:gzip:1.12-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/gzip@1.12-1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/hostname@3.23%2Bnmu1?arch=amd64&distro=debian-12.9&package-id=6953da8863232503",
+      "type": "library",
+      "name": "hostname",
+      "version": "3.23+nmu1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:hostname:hostname:3.23\\+nmu1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/hostname@3.23%2Bnmu1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/importlib-metadata@8.7.1?package-id=b5fb2ff7b819db4b",
+      "type": "library",
+      "name": "importlib-metadata",
+      "version": "8.7.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-importlib-metadata:8.7.1:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/importlib-metadata@8.7.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/importlib-metadata@8.7.1?package-id=dd9e5b77950385b4",
+      "type": "library",
+      "name": "importlib-metadata",
+      "version": "8.7.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-importlib-metadata:8.7.1:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/importlib-metadata@8.7.1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/init-system-helpers@1.65.2?arch=all&distro=debian-12.9&package-id=56428858868e818a",
+      "type": "library",
+      "name": "init-system-helpers",
+      "version": "1.65.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:init-system-helpers:init-system-helpers:1.65.2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/init-system-helpers@1.65.2?arch=all&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco-context@6.1.0?package-id=644133a62d344979",
+      "type": "library",
+      "name": "jaraco-context",
+      "version": "6.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-jaraco-context:6.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/jaraco-context@6.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco-context@6.1.0?package-id=4d33cd77897f79c2",
+      "type": "library",
+      "name": "jaraco-context",
+      "version": "6.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-jaraco-context:6.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/jaraco-context@6.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco-functools@4.4.0?package-id=a233591dc5a98f19",
+      "type": "library",
+      "name": "jaraco-functools",
+      "version": "4.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-jaraco-functools:4.4.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/jaraco-functools@4.4.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco-functools@4.4.0?package-id=8aab680d23481e5f",
+      "type": "library",
+      "name": "jaraco-functools",
+      "version": "4.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-jaraco-functools:4.4.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/jaraco-functools@4.4.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco-text@4.0.0?package-id=0d1dc331f46d9a90",
+      "type": "library",
+      "name": "jaraco-text",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-jaraco-text:4.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/jaraco-text@4.0.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco-text@4.0.0?package-id=39295ae80f02c0da",
+      "type": "library",
+      "name": "jaraco-text",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-jaraco-text:4.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/jaraco-text@4.0.0"
+    },
+    {
+      "bom-ref": "pkg:generic/krb5@1.22.2?package-id=3db2bf935381f401",
+      "type": "application",
+      "name": "krb5",
+      "version": "1.22.2",
+      "cpe": "cpe:2.3:a:mit:kerberos_5:1.22.2:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/krb5@1.22.2"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libacl1@2.3.1-3?arch=amd64&distro=debian-12.9&package-id=d047530090108251&upstream=acl",
+      "type": "library",
+      "name": "libacl1",
+      "version": "2.3.1-3",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libacl1:libacl1:2.3.1-3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libacl1@2.3.1-3?arch=amd64&distro=debian-12.9&upstream=acl"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libapt-pkg6.0@2.6.1?arch=amd64&distro=debian-12.9&package-id=91b1396a4c2e715d&upstream=apt",
+      "type": "library",
+      "name": "libapt-pkg6.0",
+      "version": "2.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libapt-pkg6.0:libapt-pkg6.0:2.6.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libapt-pkg6.0@2.6.1?arch=amd64&distro=debian-12.9&upstream=apt"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libattr1@1%3A2.5.1-4?arch=amd64&distro=debian-12.9&package-id=722285f8005c2384&upstream=attr",
+      "type": "library",
+      "name": "libattr1",
+      "version": "1:2.5.1-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libattr1:libattr1:1\\:2.5.1-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libattr1@1%3A2.5.1-4?arch=amd64&distro=debian-12.9&upstream=attr"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libaudit-common@1%3A3.0.9-1?arch=all&distro=debian-12.9&package-id=e35c37c43c21e3d0&upstream=audit",
+      "type": "library",
+      "name": "libaudit-common",
+      "version": "1:3.0.9-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libaudit-common:libaudit-common:1\\:3.0.9-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libaudit-common@1%3A3.0.9-1?arch=all&distro=debian-12.9&upstream=audit"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libaudit1@1%3A3.0.9-1?arch=amd64&distro=debian-12.9&package-id=366c21d0062ecd94&upstream=audit",
+      "type": "library",
+      "name": "libaudit1",
+      "version": "1:3.0.9-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libaudit1:libaudit1:1\\:3.0.9-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libaudit1@1%3A3.0.9-1?arch=amd64&distro=debian-12.9&upstream=audit"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=af35543f081d70bf&upstream=util-linux",
+      "type": "library",
+      "name": "libblkid1",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libblkid1:libblkid1:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?arch=amd64&distro=debian-12.9&package-id=751ec9ae4280dd32&upstream=bzip2%401.0.8-5",
+      "type": "library",
+      "name": "libbz2-1.0",
+      "version": "1.0.8-5+b1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-variant"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libbz2-1.0:libbz2-1.0:1.0.8-5\\+b1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?arch=amd64&distro=debian-12.9&upstream=bzip2%401.0.8-5"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u9?arch=amd64&distro=debian-12.9&package-id=b2774ba7e50a2772&upstream=glibc",
+      "type": "library",
+      "name": "libc-bin",
+      "version": "2.36-9+deb12u9",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libc-bin:libc-bin:2.36-9\\+deb12u9:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u9?arch=amd64&distro=debian-12.9&upstream=glibc"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u9?arch=amd64&distro=debian-12.9&package-id=3eb978297e9bcd76&upstream=glibc",
+      "type": "library",
+      "name": "libc6",
+      "version": "2.36-9+deb12u9",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libc6:libc6:2.36-9\\+deb12u9:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u9?arch=amd64&distro=debian-12.9&upstream=glibc"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?arch=amd64&distro=debian-12.9&package-id=9a34227939df7216&upstream=libcap-ng%400.8.3-1",
+      "type": "library",
+      "name": "libcap-ng0",
+      "version": "0.8.3-1+b3",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libcap-ng0:libcap-ng0:0.8.3-1\\+b3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?arch=amd64&distro=debian-12.9&upstream=libcap-ng%400.8.3-1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libcap2@1%3A2.66-4?arch=amd64&distro=debian-12.9&package-id=add28cf96ebfa7f8",
+      "type": "library",
+      "name": "libcap2",
+      "version": "1:2.66-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libcap2:libcap2:1\\:2.66-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libcap2@1%3A2.66-4?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libcom-err2@1.47.0-2?arch=amd64&distro=debian-12.9&package-id=ef81e66455f8fbf3&upstream=e2fsprogs",
+      "type": "library",
+      "name": "libcom-err2",
+      "version": "1.47.0-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "Kazlib"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Latex2e"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libcom-err2:libcom-err2:1.47.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libcom-err2@1.47.0-2?arch=amd64&distro=debian-12.9&upstream=e2fsprogs"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libcrypt1@1%3A4.4.33-2?arch=amd64&distro=debian-12.9&package-id=66f0c5120721190f&upstream=libxcrypt",
+      "type": "library",
+      "name": "libcrypt1",
+      "version": "1:4.4.33-2",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libcrypt1:libcrypt1:1\\:4.4.33-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libcrypt1@1%3A4.4.33-2?arch=amd64&distro=debian-12.9&upstream=libxcrypt"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg2-1?arch=amd64&distro=debian-12.9&package-id=b0cb4641a25bfdd2&upstream=db5.3",
+      "type": "library",
+      "name": "libdb5.3",
+      "version": "5.3.28+dfsg2-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "MS-PL"
+          }
+        },
+        {
+          "license": {
+            "id": "Sleepycat"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        },
+        {
+          "license": {
+            "name": "Artistic"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-fjord"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT-old"
+          }
+        },
+        {
+          "license": {
+            "name": "TCL-like"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libdb5.3:libdb5.3:5.3.28\\+dfsg2-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg2-1?arch=amd64&distro=debian-12.9&upstream=db5.3"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libdebconfclient0@0.270?arch=amd64&distro=debian-12.9&package-id=2690aae2bbaa51bf&upstream=cdebconf",
+      "type": "library",
+      "name": "libdebconfclient0",
+      "version": "0.270",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libdebconfclient0:libdebconfclient0:0.270:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libdebconfclient0@0.270?arch=amd64&distro=debian-12.9&upstream=cdebconf"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libext2fs2@1.47.0-2?arch=amd64&distro=debian-12.9&package-id=ec6cb2e045948f74&upstream=e2fsprogs",
+      "type": "library",
+      "name": "libext2fs2",
+      "version": "1.47.0-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "Kazlib"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Latex2e"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libext2fs2:libext2fs2:1.47.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libext2fs2@1.47.0-2?arch=amd64&distro=debian-12.9&upstream=e2fsprogs"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libffi8@3.4.4-1?arch=amd64&distro=debian-12.9&package-id=3d64cbaa76084dc4&upstream=libffi",
+      "type": "library",
+      "name": "libffi8",
+      "version": "3.4.4-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MPL-1.1"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libffi8:libffi8:3.4.4-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libffi8@3.4.4-1?arch=amd64&distro=debian-12.9&upstream=libffi"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgcc-s1@12.2.0-14?arch=amd64&distro=debian-12.9&package-id=13ba8f4912c8fba6&upstream=gcc-12",
+      "type": "library",
+      "name": "libgcc-s1",
+      "version": "12.2.0-14",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libgcc-s1:libgcc-s1:12.2.0-14:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libgcc-s1@12.2.0-14?arch=amd64&distro=debian-12.9&upstream=gcc-12"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgcrypt20@1.10.1-3?arch=amd64&distro=debian-12.9&package-id=9a90aa4aba898d76",
+      "type": "library",
+      "name": "libgcrypt20",
+      "version": "1.10.1-3",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:95db2f9da663f2bfe2aabe9c72fce9d6c9ae767b912f397d7823f50bd55a1a7d"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libgcrypt20:libgcrypt20:1.10.1-3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgmp10@2%3A6.2.1%2Bdfsg1-1.1?arch=amd64&distro=debian-12.9&package-id=4a42a38761bb84e0&upstream=gmp",
+      "type": "library",
+      "name": "libgmp10",
+      "version": "2:6.2.1+dfsg1-1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libgmp10:libgmp10:2\\:6.2.1\\+dfsg1-1.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libgmp10@2%3A6.2.1%2Bdfsg1-1.1?arch=amd64&distro=debian-12.9&upstream=gmp"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgnutls30@3.7.9-2%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=c14aacdeb3aaee4c&upstream=gnutls28",
+      "type": "library",
+      "name": "libgnutls30",
+      "version": "3.7.9-2+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:bb7e5c24b3e27bbba5671dd710d159a0066833bda4caa1d55d8027ffed539337"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libgnutls30:libgnutls30:3.7.9-2\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libgnutls30@3.7.9-2%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=gnutls28"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libgpg-error0@1.46-1?arch=amd64&distro=debian-12.9&package-id=bbf12da6801244e7&upstream=libgpg-error",
+      "type": "library",
+      "name": "libgpg-error0",
+      "version": "1.46-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "g10-permissive"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libgpg-error0:libgpg-error0:1.46-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libgpg-error0@1.46-1?arch=amd64&distro=debian-12.9&upstream=libgpg-error"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libhogweed6@3.8.1-2?arch=amd64&distro=debian-12.9&package-id=244c6a089f6b6308&upstream=nettle",
+      "type": "library",
+      "name": "libhogweed6",
+      "version": "3.8.1-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "GAP"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libhogweed6:libhogweed6:3.8.1-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libhogweed6@3.8.1-2?arch=amd64&distro=debian-12.9&upstream=nettle"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?arch=amd64&distro=debian-12.9&package-id=000ea285a5c77eab&upstream=libidn2%402.3.3-1",
+      "type": "library",
+      "name": "libidn2-0",
+      "version": "2.3.3-1+b1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Unicode"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libidn2-0:libidn2-0:2.3.3-1\\+b1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?arch=amd64&distro=debian-12.9&upstream=libidn2%402.3.3-1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/liblz4-1@1.9.4-1?arch=amd64&distro=debian-12.9&package-id=7b6901adcac17545&upstream=lz4",
+      "type": "library",
+      "name": "liblz4-1",
+      "version": "1.9.4-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:liblz4-1:liblz4-1:1.9.4-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/liblz4-1@1.9.4-1?arch=amd64&distro=debian-12.9&upstream=lz4"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/liblzma5@5.4.1-0.2?arch=amd64&distro=debian-12.9&package-id=662a9900a4bda15b&upstream=xz-utils",
+      "type": "library",
+      "name": "liblzma5",
+      "version": "5.4.1-0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Autoconf"
+          }
+        },
+        {
+          "license": {
+            "name": "PD"
+          }
+        },
+        {
+          "license": {
+            "name": "PD-debian"
+          }
+        },
+        {
+          "license": {
+            "name": "config-h"
+          }
+        },
+        {
+          "license": {
+            "name": "noderivs"
+          }
+        },
+        {
+          "license": {
+            "name": "permissive-fsf"
+          }
+        },
+        {
+          "license": {
+            "name": "permissive-nowarranty"
+          }
+        },
+        {
+          "license": {
+            "name": "probably-PD"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:liblzma5:liblzma5:5.4.1-0.2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/liblzma5@5.4.1-0.2?arch=amd64&distro=debian-12.9&upstream=xz-utils"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libmd0@1.0.4-2?arch=amd64&distro=debian-12.9&package-id=f7a02d5b69549304&upstream=libmd",
+      "type": "library",
+      "name": "libmd0",
+      "version": "1.0.4-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Beerware"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-Aaron-D-Gifford"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain-md4"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain-md5"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain-sha1"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libmd0:libmd0:1.0.4-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libmd0@1.0.4-2?arch=amd64&distro=debian-12.9&upstream=libmd"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=3578a81ebb651f3d&upstream=util-linux",
+      "type": "library",
+      "name": "libmount1",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libmount1:libmount1:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libnettle8@3.8.1-2?arch=amd64&distro=debian-12.9&package-id=1ac1c6a69a1bbe8a&upstream=nettle",
+      "type": "library",
+      "name": "libnettle8",
+      "version": "3.8.1-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "GAP"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libnettle8:libnettle8:3.8.1-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libnettle8@3.8.1-2?arch=amd64&distro=debian-12.9&upstream=nettle"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libp11-kit0@0.24.1-2?arch=amd64&distro=debian-12.9&package-id=0027543880aaec84&upstream=p11-kit",
+      "type": "library",
+      "name": "libp11-kit0",
+      "version": "0.24.1-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "ISC+IBM"
+          }
+        },
+        {
+          "license": {
+            "name": "permissive-like-automake-output"
+          }
+        },
+        {
+          "license": {
+            "name": "same-as-rest-of-p11kit"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libp11-kit0:libp11-kit0:0.24.1-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libp11-kit0@0.24.1-2?arch=amd64&distro=debian-12.9&upstream=p11-kit"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpam-modules@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.9&package-id=45cb74db37890fcb&upstream=pam",
+      "type": "library",
+      "name": "libpam-modules",
+      "version": "1.5.2-6+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Beerware"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-tcp_wrappers"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libpam-modules:libpam-modules:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libpam-modules@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.9&upstream=pam"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpam-modules-bin@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.9&package-id=e4f8e00708b10286&upstream=pam",
+      "type": "library",
+      "name": "libpam-modules-bin",
+      "version": "1.5.2-6+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Beerware"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-tcp_wrappers"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libpam-modules-bin:libpam-modules-bin:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libpam-modules-bin@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.9&upstream=pam"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpam-runtime@1.5.2-6%2Bdeb12u1?arch=all&distro=debian-12.9&package-id=d999b14dbdd1d9d1&upstream=pam",
+      "type": "library",
+      "name": "libpam-runtime",
+      "version": "1.5.2-6+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Beerware"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-tcp_wrappers"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libpam-runtime:libpam-runtime:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libpam-runtime@1.5.2-6%2Bdeb12u1?arch=all&distro=debian-12.9&upstream=pam"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpam0g@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.9&package-id=811b930a8c4909ff&upstream=pam",
+      "type": "library",
+      "name": "libpam0g",
+      "version": "1.5.2-6+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Beerware"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-tcp_wrappers"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libpam0g:libpam0g:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libpam0g@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.9&upstream=pam"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libpcre2-8-0@10.42-1?arch=amd64&distro=debian-12.9&package-id=fdd1d61b217ae9fe&upstream=pcre2",
+      "type": "library",
+      "name": "libpcre2-8-0",
+      "version": "10.42-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-Cambridge"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libpcre2-8-0:libpcre2-8-0:10.42-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libpcre2-8-0@10.42-1?arch=amd64&distro=debian-12.9&upstream=pcre2"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libseccomp2@2.5.4-1%2Bdeb12u1?arch=amd64&distro=debian-12.9&package-id=864deba87ee227ff&upstream=libseccomp",
+      "type": "library",
+      "name": "libseccomp2",
+      "version": "2.5.4-1+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libseccomp2:libseccomp2:2.5.4-1\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libseccomp2@2.5.4-1%2Bdeb12u1?arch=amd64&distro=debian-12.9&upstream=libseccomp"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libselinux1@3.4-1%2Bb6?arch=amd64&distro=debian-12.9&package-id=b898b3b52ac4e1df&upstream=libselinux%403.4-1",
+      "type": "library",
+      "name": "libselinux1",
+      "version": "3.4-1+b6",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:641806738b0c6a3d03168c2649e6b94205198bb66cd557e6bae3a20b71c9bb0b"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libselinux1:libselinux1:3.4-1\\+b6:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libselinux1@3.4-1%2Bb6?arch=amd64&distro=debian-12.9&upstream=libselinux%403.4-1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libsemanage-common@3.4-1?arch=all&distro=debian-12.9&package-id=4a9257795fc45897&upstream=libsemanage",
+      "type": "library",
+      "name": "libsemanage-common",
+      "version": "3.4-1",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:e00e6a86c598f9e24ced0180a70a5f2f2e45e133d93adf2b17ce8a06ce4b1b51"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libsemanage-common:libsemanage-common:3.4-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libsemanage-common@3.4-1?arch=all&distro=debian-12.9&upstream=libsemanage"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libsemanage2@3.4-1%2Bb5?arch=amd64&distro=debian-12.9&package-id=3e495c97375273f7&upstream=libsemanage%403.4-1",
+      "type": "library",
+      "name": "libsemanage2",
+      "version": "3.4-1+b5",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:e00e6a86c598f9e24ced0180a70a5f2f2e45e133d93adf2b17ce8a06ce4b1b51"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libsemanage2:libsemanage2:3.4-1\\+b5:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libsemanage2@3.4-1%2Bb5?arch=amd64&distro=debian-12.9&upstream=libsemanage%403.4-1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libsepol2@3.4-2.1?arch=amd64&distro=debian-12.9&package-id=ef742c3346e74452&upstream=libsepol",
+      "type": "library",
+      "name": "libsepol2",
+      "version": "3.4-2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libsepol2:libsepol2:3.4-2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libsepol2@3.4-2.1?arch=amd64&distro=debian-12.9&upstream=libsepol"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=ecee94562f1ce06f&upstream=util-linux",
+      "type": "library",
+      "name": "libsmartcols1",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libsmartcols1:libsmartcols1:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libss2@1.47.0-2?arch=amd64&distro=debian-12.9&package-id=cab1e63fc6135cbc&upstream=e2fsprogs",
+      "type": "library",
+      "name": "libss2",
+      "version": "1.47.0-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "Kazlib"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Latex2e"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libss2:libss2:1.47.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libss2@1.47.0-2?arch=amd64&distro=debian-12.9&upstream=e2fsprogs"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libstdc%2B%2B6@12.2.0-14?arch=amd64&distro=debian-12.9&package-id=666a5f4e605e5972&upstream=gcc-12",
+      "type": "library",
+      "name": "libstdc++6",
+      "version": "12.2.0-14",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libstdc\\+\\+6:libstdc\\+\\+6:12.2.0-14:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libstdc%2B%2B6@12.2.0-14?arch=amd64&distro=debian-12.9&upstream=gcc-12"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libsystemd0@252.33-1~deb12u1?arch=amd64&distro=debian-12.9&package-id=52197b40fce4aeea&upstream=systemd",
+      "type": "library",
+      "name": "libsystemd0",
+      "version": "252.33-1~deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libsystemd0:libsystemd0:252.33-1\\~deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libsystemd0@252.33-1~deb12u1?arch=amd64&distro=debian-12.9&upstream=systemd"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libtasn1-6@4.19.0-2?arch=amd64&distro=debian-12.9&package-id=9479e0d741e00d54",
+      "type": "library",
+      "name": "libtasn1-6",
+      "version": "4.19.0-2",
+      "licenses": [
+        {
+          "license": {
+            "name": "sha256:572ad60ad184d8f52c6dc66d83a61a68f137db560b3452ce00588c9ecf128a65"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libtasn1-6:libtasn1-6:4.19.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libtasn1-6@4.19.0-2?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libtinfo6@6.4-4?arch=amd64&distro=debian-12.9&package-id=a6231fb14cfeaaac&upstream=ncurses",
+      "type": "library",
+      "name": "libtinfo6",
+      "version": "6.4-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT/X11"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libtinfo6:libtinfo6:6.4-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libtinfo6@6.4-4?arch=amd64&distro=debian-12.9&upstream=ncurses"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libudev1@252.33-1~deb12u1?arch=amd64&distro=debian-12.9&package-id=cd4e02e6d9e0ebab&upstream=systemd",
+      "type": "library",
+      "name": "libudev1",
+      "version": "252.33-1~deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libudev1:libudev1:252.33-1\\~deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libudev1@252.33-1~deb12u1?arch=amd64&distro=debian-12.9&upstream=systemd"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libunistring2@1.0-2?arch=amd64&distro=debian-12.9&package-id=f167882223735de0&upstream=libunistring",
+      "type": "library",
+      "name": "libunistring2",
+      "version": "1.0-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GFDL-1.2-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.2-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "FreeSoftware"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libunistring2:libunistring2:1.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libunistring2@1.0-2?arch=amd64&distro=debian-12.9&upstream=libunistring"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=2049f4c13963925a&upstream=util-linux",
+      "type": "library",
+      "name": "libuuid1",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libuuid1:libuuid1:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libxxhash0@0.8.1-1?arch=amd64&distro=debian-12.9&package-id=662454f7c4742a97&upstream=xxhash",
+      "type": "library",
+      "name": "libxxhash0",
+      "version": "0.8.1-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libxxhash0:libxxhash0:0.8.1-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libxxhash0@0.8.1-1?arch=amd64&distro=debian-12.9&upstream=xxhash"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5?arch=amd64&distro=debian-12.9&package-id=7cc55da81007017d&upstream=libzstd",
+      "type": "library",
+      "name": "libzstd1",
+      "version": "1.5.4+dfsg2-5",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libzstd1:libzstd1:1.5.4\\+dfsg2-5:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5?arch=amd64&distro=debian-12.9&upstream=libzstd"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bb1?arch=amd64&distro=debian-12.9&package-id=bd569415f7e00dfc&upstream=shadow%401%3A4.13%2Bdfsg1-1",
+      "type": "library",
+      "name": "login",
+      "version": "1:4.13+dfsg1-1+b1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:login:login:1\\:4.13\\+dfsg1-1\\+b1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bb1?arch=amd64&distro=debian-12.9&upstream=shadow%401%3A4.13%2Bdfsg1-1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/logsave@1.47.0-2?arch=amd64&distro=debian-12.9&package-id=94c3b8f93ae4c4fa&upstream=e2fsprogs",
+      "type": "library",
+      "name": "logsave",
+      "version": "1.47.0-2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "Kazlib"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Latex2e"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:logsave:logsave:1.47.0-2:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/logsave@1.47.0-2?arch=amd64&distro=debian-12.9&upstream=e2fsprogs"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/mawk@1.3.4.20200120-3.1?arch=amd64&distro=debian-12.9&package-id=81ae31ac445c7dbb",
+      "type": "library",
+      "name": "mawk",
+      "version": "1.3.4.20200120-3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-3.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:mawk:mawk:1.3.4.20200120-3.1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/mawk@1.3.4.20200120-3.1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/more-itertools@10.8.0?package-id=8896208dac2bb462",
+      "type": "library",
+      "name": "more-itertools",
+      "version": "10.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:erik_rose_\\<erikrose_project:python-more-itertools:10.8.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/more-itertools@10.8.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/more-itertools@10.8.0?package-id=ba01e22ec1de1c46",
+      "type": "library",
+      "name": "more-itertools",
+      "version": "10.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:erik_rose_\\<erikrose_project:python-more-itertools:10.8.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/more-itertools@10.8.0"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=e75e0a2b6968d414&upstream=util-linux",
+      "type": "library",
+      "name": "mount",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:mount:mount:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/ncurses-base@6.4-4?arch=all&distro=debian-12.9&package-id=ec73073218fd031a&upstream=ncurses",
+      "type": "library",
+      "name": "ncurses-base",
+      "version": "6.4-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT/X11"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:ncurses-base:ncurses-base:6.4-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/ncurses-base@6.4-4?arch=all&distro=debian-12.9&upstream=ncurses"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/ncurses-bin@6.4-4?arch=amd64&distro=debian-12.9&package-id=c5b18ac268f2ccdf&upstream=ncurses",
+      "type": "library",
+      "name": "ncurses-bin",
+      "version": "6.4-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT/X11"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:ncurses-bin:ncurses-bin:6.4-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/ncurses-bin@6.4-4?arch=amd64&distro=debian-12.9&upstream=ncurses"
+    },
+    {
+      "bom-ref": "pkg:pypi/numpy@2.2.6?package-id=78d3aec313cbde54",
+      "type": "library",
+      "name": "numpy",
+      "version": "2.2.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:travis_e__oliphant_et_al__project:python-numpy:2.2.6:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/numpy@2.2.6"
+    },
+    {
+      "bom-ref": "pkg:pypi/numpy@2.2.6?package-id=010c61ca784e8562",
+      "type": "library",
+      "name": "numpy",
+      "version": "2.2.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:travis_e__oliphant_et_al__project:python-numpy:2.2.6:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/numpy@2.2.6"
+    },
+    {
+      "bom-ref": "pkg:generic/openssl@3.6.5?package-id=70ed9ee8d788ba9c",
+      "type": "application",
+      "name": "openssl",
+      "version": "3.6.5",
+      "cpe": "cpe:2.3:a:openssl:openssl:3.6.5:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/openssl@3.6.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.3?package-id=b61a2eabd4c83d5c",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "cpe": "cpe:2.3:a:donald_stufft_\\<donald_project:python-packaging:26.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/packaging@26.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.3?package-id=f9948b7af6944095",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "cpe": "cpe:2.3:a:donald_stufft_\\<donald_project:python-packaging:26.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/packaging@26.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.4?package-id=443b827e354430c6",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "cpe": "cpe:2.3:a:donald_stufft_\\<donald_project:python-packaging:26.4:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/packaging@26.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.4?package-id=f40cf758ba909670",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "cpe": "cpe:2.3:a:donald_stufft_\\<donald_project:python-packaging:26.4:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/packaging@26.4"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bb1?arch=amd64&distro=debian-12.9&package-id=0446056d9af727bc&upstream=shadow%401%3A4.13%2Bdfsg1-1",
+      "type": "library",
+      "name": "passwd",
+      "version": "1:4.13+dfsg1-1+b1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:passwd:passwd:1\\:4.13\\+dfsg1-1\\+b1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bb1?arch=amd64&distro=debian-12.9&upstream=shadow%401%3A4.13%2Bdfsg1-1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u1?arch=amd64&distro=debian-12.9&package-id=39500f819c1a54b5&upstream=perl",
+      "type": "library",
+      "name": "perl-base",
+      "version": "5.36.0-7+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-dist"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        },
+        {
+          "license": {
+            "name": "Artistic"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-GENERIC"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-clause-with-weird-numbering"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-4-clause-POWERDOG"
+          }
+        },
+        {
+          "license": {
+            "name": "BZIP"
+          }
+        },
+        {
+          "license": {
+            "name": "DONT-CHANGE-THE-GPL"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL-3+-WITH-BISON-EXCEPTION"
+          }
+        },
+        {
+          "license": {
+            "name": "HSIEH-BSD"
+          }
+        },
+        {
+          "license": {
+            "name": "HSIEH-DERIVATIVE"
+          }
+        },
+        {
+          "license": {
+            "name": "REGCOMP"
+          }
+        },
+        {
+          "license": {
+            "name": "REGCOMP,"
+          }
+        },
+        {
+          "license": {
+            "name": "RRA-KEEP-THIS-NOTICE"
+          }
+        },
+        {
+          "license": {
+            "name": "SDBM-PUBLIC-DOMAIN"
+          }
+        },
+        {
+          "license": {
+            "name": "TEXT-TABS"
+          }
+        },
+        {
+          "license": {
+            "name": "Unicode"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:perl-base:perl-base:5.36.0-7\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u1?arch=amd64&distro=debian-12.9&upstream=perl"
+    },
+    {
+      "bom-ref": "pkg:pypi/pip@26.3?package-id=55d27aa76a0b1434",
+      "type": "library",
+      "name": "pip",
+      "version": "26.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:python-pip:26.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/pip@26.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/pip@26.3?package-id=4110b4d71f563a9c",
+      "type": "library",
+      "name": "pip",
+      "version": "26.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:python-pip:26.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/pip@26.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/platformdirs@4.4.0?package-id=cfeb247d57923df3",
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:python-platformdirs:python-platformdirs:4.4.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/platformdirs@4.4.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/platformdirs@4.4.0?package-id=1ae42d37d42219cd",
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:python-platformdirs:python-platformdirs:4.4.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/platformdirs@4.4.0"
+    },
+    {
+      "bom-ref": "pkg:generic/python@3.12.16?package-id=eda802ed390855c4",
+      "type": "application",
+      "name": "python",
+      "version": "3.12.16",
+      "cpe": "cpe:2.3:a:python_software_foundation:python:3.12.16:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/python@3.12.16"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/sed@4.9-1?arch=amd64&distro=debian-12.9&package-id=29a4796fb455ff5b",
+      "type": "library",
+      "name": "sed",
+      "version": "4.9-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-4-Clause-UC"
+          }
+        },
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "ISC"
+          }
+        },
+        {
+          "license": {
+            "id": "X11"
+          }
+        },
+        {
+          "license": {
+            "name": "GFDL-NIV-1.3+"
+          }
+        },
+        {
+          "license": {
+            "name": "pcre"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:sed:sed:4.9-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/sed@4.9-1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/setuptools@84.2.1?package-id=880ae5c2fe3210e5",
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:python:setuptools:84.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/setuptools@84.2.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/setuptools@84.2.1?package-id=8b8ca2c1621309f6",
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:python:setuptools:84.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/setuptools@84.2.1"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/sysvinit-utils@3.06-4?arch=amd64&distro=debian-12.9&package-id=ad6415822991d492&upstream=sysvinit",
+      "type": "library",
+      "name": "sysvinit-utils",
+      "version": "3.06-4",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:sysvinit-utils:sysvinit-utils:3.06-4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/sysvinit-utils@3.06-4?arch=amd64&distro=debian-12.9&upstream=sysvinit"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/tar@1.34%2Bdfsg-1.2%2Bdeb12u1?arch=amd64&distro=debian-12.9&package-id=f8ad3f5238dbcf6a",
+      "type": "library",
+      "name": "tar",
+      "version": "1.34+dfsg-1.2+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:tar:tar:1.34\\+dfsg-1.2\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/tar@1.34%2Bdfsg-1.2%2Bdeb12u1?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/tomli@2.4.0?package-id=74410cea203d56de",
+      "type": "library",
+      "name": "tomli",
+      "version": "2.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:taneli_hukkinen_\\<hukkin_project:python-tomli:2.4.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/tomli@2.4.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/tomli@2.4.0?package-id=7f07bb6252f1121c",
+      "type": "library",
+      "name": "tomli",
+      "version": "2.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:taneli_hukkinen_\\<hukkin_project:python-tomli:2.4.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/tomli@2.4.0"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/tzdata@2024b-0%2Bdeb12u1?arch=all&distro=debian-12.9&package-id=8dd478c381d360b9",
+      "type": "library",
+      "name": "tzdata",
+      "version": "2024b-0+deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:tzdata:tzdata:2024b-0\\+deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/tzdata@2024b-0%2Bdeb12u1?arch=all&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/usr-is-merged@37~deb12u1?arch=all&distro=debian-12.9&package-id=5d5368e5a339ea05&upstream=usrmerge",
+      "type": "library",
+      "name": "usr-is-merged",
+      "version": "37~deb12u1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:usr-is-merged:usr-is-merged:37\\~deb12u1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/usr-is-merged@37~deb12u1?arch=all&distro=debian-12.9&upstream=usrmerge"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=b11f4a313957922c",
+      "type": "library",
+      "name": "util-linux",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:util-linux:util-linux:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&package-id=fc9180bcad1f4d49&upstream=util-linux",
+      "type": "library",
+      "name": "util-linux-extra",
+      "version": "2.38.1-5+deb12u3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "BSLA"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL"
+          }
+        },
+        {
+          "license": {
+            "name": "public-domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:util-linux-extra:util-linux-extra:2.38.1-5\\+deb12u3:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.9&upstream=util-linux"
+    },
+    {
+      "bom-ref": "pkg:pypi/wheel@0.46.3?package-id=c4be86c3cd7d33bd",
+      "type": "library",
+      "name": "wheel",
+      "version": "0.46.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:daniel_holth_\\<dholth_project:python-wheel:0.46.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/wheel@0.46.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/wheel@0.46.3?package-id=a0ebd35462ea0dcd",
+      "type": "library",
+      "name": "wheel",
+      "version": "0.46.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:daniel_holth_\\<dholth_project:python-wheel:0.46.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/wheel@0.46.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/wheel@0.48.0?package-id=f850743d148c9c28",
+      "type": "library",
+      "name": "wheel",
+      "version": "0.48.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:daniel_holth_\\<dholth_project:python-wheel:0.48.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/wheel@0.48.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/wheel@0.48.0?package-id=44220822ba70cdf4",
+      "type": "library",
+      "name": "wheel",
+      "version": "0.48.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:daniel_holth_\\<dholth_project:python-wheel:0.48.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/wheel@0.48.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/zipp@3.23.0?package-id=80b665b472dcf141",
+      "type": "library",
+      "name": "zipp",
+      "version": "3.23.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-zipp:3.23.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/zipp@3.23.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/zipp@3.23.0?package-id=e63a3395f55b1eb6",
+      "type": "library",
+      "name": "zipp",
+      "version": "3.23.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\\"jason_r__coombs\\\"_\\<jaraco_project:python-zipp:3.23.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/zipp@3.23.0"
+    },
+    {
+      "bom-ref": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.9&package-id=077923f667034501&upstream=zlib",
+      "type": "library",
+      "name": "zlib1g",
+      "version": "1:1.2.13.dfsg-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:zlib1g:zlib1g:1\\:1.2.13.dfsg-1:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.9&upstream=zlib"
+    },
+    {
+      "bom-ref": "pkg:generic/zstd@1.5.7?package-id=a6a615e2501345b2",
+      "type": "application",
+      "name": "zstd",
+      "version": "1.5.7",
+      "cpe": "cpe:2.3:a:facebook:zstandard:1.5.7:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/zstd@1.5.7"
+    },
+    {
+      "bom-ref": "os:debian@12.9",
+      "type": "operating-system",
+      "name": "debian",
+      "version": "12.9"
+    }
+  ]
+}

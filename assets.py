@@ -60,6 +60,7 @@ class Store:
         self.files = self.state['files']
         self.used = set()
         self.report = dict(reused=0, generated=0, removed=0)
+        self.recover_scratch()
         if 'pending' in self.state:
             name, record = self.state.pop('pending')
             p = self.target(name)
@@ -97,12 +98,29 @@ class Store:
                 return True
         return False
 
+    def recover_scratch(self):
+        if 'scratch' not in self.state:
+            return
+        target,token=self.state.pop('scratch')
+        dest=self.target(target)
+        if not re.fullmatch(r'tmp[a-z0-9_]{8}',token):
+            raise ValueError('Unexpected scratch token')
+        p=dest.with_name(token+dest.suffix)
+        if p.is_symlink() or p.resolve()!=p:
+            raise ValueError('Linked scratch path')
+        if p.exists():
+            p.unlink()
+        self.save()
+
     def put(self,name,key,write,group):
         if not self.current(name,key):
             self.check_space(0)
             p = self.target(name)
             def prepare(tmp):
+                self.state['scratch']=[name,tmp.stem]
+                self.save()
                 write(tmp)
+                self.state.pop('scratch')
                 rec = dict(key=key,sha256=sha(tmp),size=tmp.stat().st_size,group=group)
                 self.state['pending'] = [name,rec]
                 self.save()

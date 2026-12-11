@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "profile",
+    "origin",
+    "grid",
+    "pixels",
+    "parameters",
+    "layers",
+    "horizontal",
+    "vertical",
+    "quality"
+  ],
+  "properties": {
+    "profile": {
+      "const": "sbnorth.reference/1"
+    },
+    "horizontal": {
+      "const": "EPSG:3067"
+    },
+    "vertical": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "grid": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pixels": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "origin": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "tile",
+          "bounds",
+          "surfaces",
+          "file",
+          "sha256"
+        ],
+        "properties": {
+          "surfaces": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/asset"
+            }
+          },
+          "vegetation": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/asset"
+            }
+          },
+          "contours": {
+            "$ref": "#/$defs/asset"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256",
+        "key",
+        "size"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^derived/tiles/-?[0-9]+_-?[0-9]+/[a-z0-9]+\\.(ply|png|json)$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

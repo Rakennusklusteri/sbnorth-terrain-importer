@@ -18,6 +18,17 @@ if ($Options -match '[^a-z0-9 .-]' -or $Options -match '--(tile|stride|map|attri
 if ($Tile -and $Tile -notmatch '^tiles/-?[0-9]+_-?[0-9]+$') {throw 'Bad tile'}
 $lock=[IO.File]::Open("$Project.lock",'OpenOrCreate','ReadWrite','None')
 try {
+    # Optional owner-managed profile. Explicit CLI values take precedence.
+    $config=Join-Path $Project 'reference-settings.json'
+    if(Test-Path -LiteralPath $config) {
+        $profileData=Get-Content -Raw -Encoding UTF8 -LiteralPath $config | ConvertFrom-Json
+        foreach($key in 'Stride','Options','CPUs','MemoryGiB','MapFile','Attribution','Fine','NoVegetation','NoContours'){
+            if (!$PSBoundParameters.ContainsKey($key) -and $null -ne $profileData.$key) {
+                Set-Variable -Name $key -Value $profileData.$key
+            }
+        }
+        if ($Options -match '[^a-z0-9 .-]' -or $Stride -lt 1 -or $MemoryGiB -lt 2 -or $MemoryGiB -gt 16 -or $CPUs -lt 1 -or $CPUs -gt 6) {throw 'Invalid profile bounds'}
+    }
     $manifest=Get-Content -LiteralPath "$Project\manifest.json" -Raw | ConvertFrom-Json
     $settings=(Get-Content -LiteralPath "$Project\project.json" -Raw | ConvertFrom-Json).settings
     $tiles=@($manifest.layers | Where-Object {$_.type -eq 'terrain' -and (!$Tile -or $_.tile -eq $Tile)})
@@ -30,6 +41,10 @@ try {
     if ($free -lt $estimate+512MB) {throw 'Insufficient free disk space'}
     $common=@('run','--rm','--network','none','--pull','never','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory',"${MemoryGiB}g",'--cpus',"$CPUs",'-e',"HOST_FREE=$free",'-v',"${Project}:/project:rw")
     $flags=@($Options.Split(' ') | Where-Object {$_})
+    # argparse's --derive consumes only known derivative names. Reject abbreviated flags.
+    foreach($arg in $flags){
+        if($arg.StartsWith('--') -and $arg -notin @('--derive','--mode','--strength','--blend','--az','--alt','--multi','--range','--scale','--opacity','--color')){throw 'Unknown parameter'}
+    }
     $subset=@()
     if($Tile){$subset=@('--tile',$Tile)}
     if($MapFile){

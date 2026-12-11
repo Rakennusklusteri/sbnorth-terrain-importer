@@ -1,6 +1,8 @@
 """Offline MML adapter and tiled export."""
 import argparse, hashlib, json, math, os, struct, sys, uuid
 from contextlib import ExitStack
+from assets import atomic, checked, fingerprint
+from base_cache import BaseCache
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -13,7 +15,7 @@ from rasterio.enums import ColorInterp as C, Resampling
 from rasterio.io import MemoryFile
 from pyproj import CRS
 
-VERSION = "0.1.0"
+VERSION = "0.2.1"
 CLASSES = {1:"unclassified",2:"ground",3:"low",4:"medium",5:"high",6:"buildings"}
 
 def now():
@@ -27,9 +29,7 @@ def event(stage, **info):
     print(json.dumps(dict(stage=stage, **info)), flush=True)
 
 def save(path, data):
-    tmp = path.with_suffix(".part")
-    tmp.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf8")
-    tmp.replace(path)
+    atomic(path,lambda p:p.write_text(json.dumps(data,indent=2,allow_nan=False),encoding='utf8'))
 
 def intersects(a,b):
     return all(a[i]<b[i+2] and b[i]<a[i+2] for i in (0,1))
@@ -191,7 +191,7 @@ def clouds(root,out,item,mosaic,area,chunk):
             event("color",file=item["file"],read=min((k+1)*chunk,item["count"]),total=item["count"])
     return dict(counts=counts,missing_rgb=missing)
 
-def heights(root,out,area,s,dem,chunk):
+def heights(root,out,area,s,dem,chunk,ground,target):
     l,b,r,t=area
     shape=((t-b)//s+1,(r-l)//s+1)
     if math.prod(shape)>25000000:
@@ -207,7 +207,7 @@ def heights(root,out,area,s,dem,chunk):
     else:
         sums=np.zeros(shape)
         count=np.zeros(shape,"u4")
-        for p in sorted((out/"clouds").glob("*/2-ground.laz")):
+        for p in sorted(ground):
             with laspy.open(p) as src:
                 for a in src.chunk_iterator(chunk):
                     idx=(np.rint((t-np.asarray(a.y))/s).astype(int),
@@ -227,7 +227,7 @@ def heights(root,out,area,s,dem,chunk):
                 np.add(sums,a,out=sums,where=good)
                 count+=good
         np.divide(sums,count,out=z,where=np.isnan(z)&(count>0))
-    with rio.open(out/"dtm.tif","w",driver="GTiff",dtype="float32",count=1,
+    with rio.open(target,"w",driver="GTiff",dtype="float32",count=1,
                   height=shape[0],width=shape[1],transform=transform,crs="EPSG:3067",
                   nodata=np.nan,compress="deflate") as f:
         f.write(z,1)
@@ -262,23 +262,10 @@ def mesh(path,box,z,origin,mosaic,pixels):
     glb(path,v,uv,tri,tex)
     return info
 
-def checkpoint(out,key,action):
-    folder=out/key
-    folder.mkdir(parents=True,exist_ok=True)
-    marker=folder/"done.json"
-    if marker.exists():
-        data=json.loads(marker.read_text())
-        if all((folder/p).is_file() and digest(folder/p)==h for p,h in data["hashes"].items()):
-            event("resume",key=key)
-            return data
-        raise ValueError("Checkpoint corrupted: "+key)
-    event("start",key=key)
-    data=action(folder)
-    data["hashes"]={p.name:digest(p) for p in folder.iterdir() if p.suffix in (".glb",".laz")}
-    save(marker,data)
-    return data
-
 def run(root,out,opt):
+    root,out=root.resolve(),out.resolve()
+    if root.is_relative_to(out) or out.is_relative_to(root):
+        raise ValueError('Overlapping source and destination')
     items=inventory(root,opt.dem)
     points=[r for r in items if r["kind"]=="points"]
     if not any(i["kind"]=="rgb" for i in items):
@@ -301,11 +288,11 @@ def run(root,out,opt):
     settings=dict(version=VERSION,inputs=items,area=area,tile=size,step=opt.step,
                   pixels=opt.pixels,dem=opt.dem,software=digest(Path(__file__)),
                   image=os.getenv("SBN_IMAGE","unknown"))
-    state=out/"project.json"
+    state=checked(out,"project.json")
     if state.exists():
         project=json.loads(state.read_text())
-        if project["settings"]!=json.loads(json.dumps(settings)):
-            raise ValueError("Inputs or settings changed. Use a fresh destination.")
+        if project["settings"]!=json.loads(json.dumps(settings)) and not getattr(opt,'update',False):
+            raise ValueError("Settings changed. Pass --update for in-place regeneration.")
         origin=project["origin"]
     else:
         if out.exists() and any(out.iterdir()):
@@ -316,6 +303,16 @@ def run(root,out,opt):
     if opt.inspect:
         event("inventory",**project)
         return
+    estimate=sum(p['count'] for p in points)*40+((r-l)//size)*((t-b)//size)*(opt.pixels**2*5+64*(size//opt.step+1)**2)
+    if (r-l)//opt.step*((t-b)//opt.step)>25000000:
+        raise ValueError('Reduce AOI or grid resolution')
+    event('storage',estimated_bytes=estimate)
+    cache=BaseCache(out,project,estimate)
+    previous=cache.state.get('legacy',{})
+    compatible=all(previous.get(k)==json.loads(json.dumps(settings[k])) for k in ('inputs','area','tile','step','dem','pixels'))
+    grid=fingerprint('grid1',area,opt.step,opt.dem,
+                     [i['sha256'] for i in items if i['kind']==('dtm' if opt.dem else 'points')])
+    photos=[i for i in items if i['kind']=='rgb']
     layers=[]
     quality=dict(clouds={},tiles={},vertical_unknown=None in refs,
                  overlaps=[[x["id"],y["id"]] for j,x in enumerate(points)
@@ -327,14 +324,19 @@ def run(root,out,opt):
             if not intersects(area,item["extent"]):
                 continue
             key=f"clouds/{i}"
-            data=checkpoint(out,key,lambda p: clouds(root,p,item,mosaic,area,opt.chunk))
+            stamp=fingerprint('cloud1',item,area,[a for a in photos if a['file'] in item['images']])
+            data=cache.batch(key,stamp,lambda p: clouds(root,p,item,mosaic,area,opt.chunk),compatible)
             quality["clouds"][item["id"]]=data
             for name,h in data["hashes"].items():
                 layers.append(dict(id=key+"/"+name,type="points",geometry="PointCloud",format="LAZ",
                     file=key+"/"+name,sha256=h,source=item["id"],classification=int(name.split("-")[0]),
                     classification_origin="source",bounds=item["extent"]))
         event("dtm")
-        z=heights(root,out,area,opt.step,opt.dem,opt.chunk)
+        ground=[out/x['file'] for x in layers if x['classification']==2]
+        if not cache.reuse('dtm.tif',grid,compatible):
+            cache.put('dtm.tif',grid,lambda target:heights(root,out,area,opt.step,opt.dem,opt.chunk,ground,target),'base')
+        with rio.open(out/'dtm.tif') as elevation:
+            z=elevation.read(1)
         layers.append(dict(id="dtm",file="dtm.tif",geometry="grid",type="dtm",format="GeoTIFF",
                            sha256=digest(out/"dtm.tif"),bounds=area))
         k=size//opt.step
@@ -343,8 +345,9 @@ def run(root,out,opt):
                 box=[x,y,x+size,y+size]
                 j,i=(x-l)//opt.step,(t-y-size)//opt.step
                 key=f"tiles/{x}_{y}"
-                data=checkpoint(out,key,lambda p: mesh(p/"terrain.glb",box,z[i:i+k+1,j:j+k+1],
-                                                        origin,mosaic,opt.pixels))
+                part=z[i:i+k+1,j:j+k+1]
+                stamp=fingerprint('mesh1',box,origin,opt.pixels,hashlib.sha256(part.tobytes()).hexdigest(),photos)
+                data=cache.batch(key,stamp,lambda p:mesh(p/'terrain.glb',box,part,origin,mosaic,opt.pixels),compatible)
                 quality["tiles"][key]=data
                 if data["triangles"]:
                     layers.append(dict(id=key,tile=key,bounds=box,type="terrain",format="GLB",
@@ -355,7 +358,29 @@ def run(root,out,opt):
         transform="ENU metres; GLB=(E-E0,H-H0,N0-N); no datum transformation",
         history=[dict(time=now(),software="sbnorth-terrain-importer",version=VERSION,
                       image=settings["image"],settings="project.json")],quality=quality,layers=layers)
-    save(out/"manifest.json",manifest)
+    stamp=fingerprint('manifest1',settings,quality,layers)
+    dest=out/'manifest.json'
+    if dest.exists():
+        prior=json.loads(dest.read_bytes())
+        for field in ('license','attribution','objects','extensions','external_ids','provenance','revision'):
+            if field in prior:
+                manifest[field]=prior[field]
+    cache.put('manifest.json',stamp,lambda p:save(p,manifest),'base')
+    if any(project['settings'].get(k)!=v for k,v in json.loads(json.dumps(settings)).items()):
+        project['settings'].update(settings)
+        save(state,project)
+    cache.state.pop('legacy',None)
+    cache.prune({'base'})
+    cache.save()
+    if (out/'generated.json').is_file():
+        from assets import Store
+        s=Store(out)
+        if 'reference.json' in s.files and (out/'reference.json').exists():
+            doc=json.loads((out/'reference.json').read_bytes())
+            if (doc['extent']!=area or any(not any(l['file']==x['file'] and l['sha256']==x['sha256']
+                    for l in layers) for x in doc['layers']) or doc.get('quality',{}).get('step')!=opt.step):
+                s.prune({'reference'})
+                event('refresh_required')
     peak=Path("/sys/fs/cgroup/memory.peak")
     event("complete",layers=len(layers),peak_bytes=int(peak.read_text()) if peak.is_file() else None)
 
@@ -367,6 +392,7 @@ if __name__=="__main__":
     p.add_argument("--pixels",type=int,default=1500)
     p.add_argument("--chunk",type=int,default=250000)
     p.add_argument("--dem")
+    p.add_argument("--update",action="store_true")
     p.add_argument("--inspect",action="store_true")
     args=p.parse_args()
     if not (0<args.chunk<=1000000 and 0<args.pixels<=4096 and 0<args.step<=args.tile

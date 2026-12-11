@@ -1,60 +1,94 @@
-# sbnorth-terrain-importer 0.1.0
+# SmartBuildNorth terrain importer · Phase 2.1
 
-The first SmartBuildNorth spatial adapter imports local MML LAS/LAZ and orthophotos. It produces georeferenced class-separated LAZ, a node-centred GeoTIFF DTM and independently selectable, textured GLB tiles. See [the common contract](CONTRACT.md), [JSON Schema](schema.json) and [validation report](VALIDATION.md).
+Generate an offline geospatial reference base on a Windows workstation. The MML adapter preserves original classes and coordinates. Babylon.js consumes visual derivatives over local HTTP or an optional static distribution. Datahub and future exchange policies stay independent.
 
-See [OCI dependencies and build instructions](BASES.md), [build script](build.ps1) and the [Phase 2 CycloneDX SBOM](baseline/importer.cdx.json).
+[Architecture and ownership](CONTRACT.md) · [OCI sources](BASES.md) · [Results and limitations](VALIDATION.md) · [Base schema](schema.json) · [Reference profile](reference.schema.json) · [SBOMs](sbom)
 
-## Reproduce on Windows
+## PowerShell workflow
 
-Use PowerShell with a running Podman machine that can mount the source and destination drives. Use a dedicated fresh folder per project. The only required runtime image dependency is the existing local colorizer base. No registry or network access is needed during processing.
+Start Podman and open this checkout. See BASES.md for required local images. Use Python 3.14 and requirements-test.txt for host verification. Asset generation uses containers only.
 
 ```powershell
-Set-Location .\sbnorth-terrain-importer
-podman info --format '{{.Host.CPUs}} {{.Host.MemTotal}} {{.Host.MemFree}}'
+$src=Read-Host 'Absolute source directory'
+$project=Join-Path (Read-Host 'Absolute output parent on the project drive') 'Fiskars'
 Get-PSDrive -PSProvider FileSystem
-podman image inspect --format '{{.Id}}' localhost/sbnorth/lidar-colorizer:0.2
-podman build --network none --pull=never -t localhost/sbnorth/terrain-importer:0.1.0 .
-$src=Read-Host 'Absolute source folder'
-$outputRoot=Read-Host 'Absolute output parent'
-$small=Join-Path $outputRoot 'Fiskars-test01'
-$area='--aoi 307700 6671700 308300 6672300 --tile 300 --pixels 600'
-.\import.ps1 -Source $src -Destination $small -Options "$area --inspect"
-.\import.ps1 -Source $src -Destination $small -Options $area
-python -B verify.py $small $src
-$full=Join-Path $outputRoot 'Fiskars'
-.\import.ps1 -Source $src -Destination $full | Tee-Object -FilePath "$full-processing.log"
-python -B verify.py $full $src
+podman info --format '{{.Host.CPUs}} {{.Host.MemTotal}} {{.Host.MemFree}}'
+.\build.ps1 -WithUI
+python -B -m unittest -q
+node --check viewer.js
+node --check navigation.js
 ```
 
-The existing results can be checked directly with verify.py. A different image ID or engine hash requires a fresh directory, even after rebuilding a tag. Use Python 3.14 with [the tested direct dependencies](requirements-test.txt) for verification and tests. Run `python -B -m unittest -q`. No GIS installation on Windows is needed for import alone.
-
-### Options and lifecycle
-
-* `--inspect` writes project.json with recursive file inventory, SHA-256, bounds, CRS, source tile IDs and image intersections. Class counts are computed during import. ZIP archives are ignored. The adapter assumes a trusted local MML folder. Keep source files unchanged throughout.
-* `--aoi west south east north` takes integer EPSG:3067 metres and selects whole intersecting tiles. Bounds snap outwards to multiples of `--tile` (1500 m). Point selection is half-open. Without an AOI the LiDAR extent drives selection.
-* `--step 5` controls DTM node spacing in metres and must divide tile size. Maximum 1024 intervals per side and 25 million nodes per project. Split larger projects into smaller AOIs. Separate projects have separate origins.
-* `--pixels 1500` sets the square texture interior (1–4096) and `--chunk 250000` limits points per batch (1–1000000). Native Fiskars imagery at 1500 m uses 3000 pixels. Allow extra RAM for large choices. Processing is sequential, bounded by 8 GiB and four CPUs. Check available resources before increasing settings.
-* `-Dem 'elevation/dtm.tif'` takes a relative north-up single-band elevation raster in metres. Only select a known terrain product. Unselected single-band rasters are inventoried. This workflow does not derive DSMs.
-* The CLI prints JSON stage events. To cancel, run the printed `podman stop mml-...` command in another shell. Wait for exit before starting again. Rerun the same command to verify and skip completed cloud and mesh folders. Interrupted stages restart as a unit. The DTM is regenerated. A missing or corrupt completed output fails closed. Use a new folder for changed inputs or damaged projects. Project state is local JSON with a sibling host lock file. Publish only after successful validation.
-* Keep source and output trees disjoint and trusted. Host paths are passed only by the launcher. The source mount is read-only, output writable, root filesystem read-only, capabilities dropped and network disabled. No external synchronization occurs. Avoid exposing project folders to untrusted clients.
-
-## Existing component integration
-
-Build separate extension images. These use the existing application's initialization and packaged libraries. No upstream files are patched on disk.
+For Fiskars keep the existing project under the SBNorth folder on drive G. Never place outputs under the source tree. Fresh projects start with an empty folder. Existing projects are updated in place. The source is mounted read-only. Source SHA-256 changes and processing parameter changes need an explicit base update. Keep the same grid and AOI arguments unless deliberately changing them.
 
 ```powershell
-podman build --network none --pull=never -f Viewer.Containerfile -t localhost/sbnorth/terrain-viewer:0.1.0 .
-podman build --network none --pull=never -f Spatial.Containerfile -t localhost/sbnorth/terrain-ui:0.1.0 .
-.\smoke.ps1 -Project $small
-podman run --rm -p 127.0.0.1:18780:80 -v "${full}:/usr/share/nginx/html/datasets:ro" localhost/sbnorth/terrain-viewer:0.1.0
+.\import.ps1 -Source $src -Destination $project -Options '--inspect --update'
+.\import.ps1 -Source $src -Destination $project -Options '--update'
+python -B verify.py $project $src
+python -B textures.py $project
+if (!(Test-Path "$project\reference-settings.json")) {
+  Copy-Item reference-settings.example.json "$project\reference-settings.json"
+}
 ```
 
-Open http://127.0.0.1:18780 and use **Lue projektin ruudut**, select a small group of tiles, then **Avaa maastomalli**. GLBs load sequentially. There is no automatic eviction or LOD yet. Gaussian viewing remains available through the base controls. Class LAZ files require GIS tooling or a later conversion through the existing LAS-to-layers workflow. No Gaussian files are generated here.
+The optional one-tile pilot is for a verified base before the first full reference refresh. It refuses to shrink an existing complete view. The pilot GeoPackage is replaced by the global export on expansion. To repeat only the seam calculation use the second command.
 
-In a separate terminal run `podman run --rm -p 127.0.0.1:8090:8090 localhost/sbnorth/terrain-ui:0.1.0`. Open http://127.0.0.1:8090. The Finnish MML panel counts selected local files, builds a PowerShell command, and reads a selected manifest or log snapshot. Directory selection never grants backend access to a Windows path. Enter actual paths at the PowerShell prompts. The panel does not start host jobs or stream their logs. This follows the revised Spatial UI requirement and avoids another UI framework.
+```powershell
+.\refresh.ps1 -Source $src -Project $project -Tile tiles/307500_6672000
+podman run --rm --network none -v "${PWD}:/code:ro" -v "${src}:/input:ro" --entrypoint python localhost/sbnorth/reference:0.2.1 -B /code/radiometry.py
+```
 
-## Dependencies and auditing
+Full processing, validation and auditing
 
-The tested colorizer base image ID is `b5c1b552f1cf6beaa7c4865efd367547176e4c9006e93eb96ea7af3523ae0074`. Verify that ID before rebuilding. Runtime components include Python 3.11 (PSF), NumPy 2.4.6 (BSD plus bundled notices), laspy 2.7.0 (BSD-2-Clause), lazrs 0.9.0 (MIT), Rasterio 1.4.4 (BSD), GDAL 3.10.3 (MIT-style) and pyproj 3.7.2 (MIT). The viewer base is 0.3-test7.3 with Babylon.js 9.38.0 (Apache-2.0). Spatial UI base is 0.1. The repository is MIT licensed. Dataset rights are separate. Supply reviewed license and attribution before redistribution.
+```powershell
+.\refresh.ps1 -Source $src -Project $project
+podman run --rm --network none --memory 4g -v "${PWD}:/code:ro" -v "${project}:/project:ro" -v "${src}:/input:ro" --entrypoint python localhost/sbnorth/reference:0.2.1 -B /code/validate_reference.py
+.\smoke.ps1 -Project $project
+.\audit.ps1
+python -B sbom.py
+```
 
-Run `.\audit.ps1` with local Syft installed as an image. It creates ignored `audit/importer.cdx.json` via a temporary archive. Use the existing Grype workflow with an up-to-date cached vulnerability database and the CycloneDX file. A component inventory alone provides no vulnerability verdict. Keep image IDs, scanner version and database dates with release records. Input/output digests in the manifest provide integrity checks, not signatures.
+### Parameters and storage
+
+* Base CLI options include `--aoi west south east north` in EPSG:3067 metres (whole tiles), `--tile 1500`, `--step 5`, `--pixels 1500`, `--chunk 250000` and `-Dem 'relative/path.tif'`. Accepted input is north-up RGB8 JP2/GeoTIFF and LAS/LAZ, optionally with a selected single-band metre DTM. Archives remain untouched. Limits include 25 million DTM samples, 1024 intervals per tile and 4096 texture pixels per side. The base worker uses up to 8 GiB and four CPUs.
+* Reference settings are owner-managed JSON. Explicit switches override profile values. The Options string replaces the entire stored Options string for one run. Use `-MemoryGiB 6 -CPUs 4 -Stride 20`, `-Fine`, `-NoContours` or `-NoVegetation`. Omitting optional products from processing prunes owned results. Toggle visibility in the viewer to keep them available.
+* A conservative space estimate precedes processing. Atomic staging is by file or source group. A profile containing a different base grid requires an intentional base update. Rerun after interruption. Never delete or edit the ownership ledgers to clear an error. No historical dataset directories or automatic backup copies are created.
+* The Finnish Spatial UI produces commands and reads selected local files or log snapshots. It does not expose host paths to a remote service. Run generated commands in PowerShell. Use the printed container name to stop a base job, or Ctrl+C to interrupt an attached reference stage.
+
+### Imagery and terrain
+
+`--mode original|balance|histogram --strength 0.65 --blend 0` selects original, joint affine balancing or affine matching of five histogram quantiles. The fit samples at most 4096 locations per intersecting pair and excludes invalid, dark, saturated and strongly dissimilar pairs. It prefers corresponding overlap samples per pair, otherwise compares nearby boundary pixels at lower weight. Fewer than 128 valid pairs produce a warning. A regularized joint fit caps gain changes at 8% and midpoint shifts at 12 intensity units before strength scaling. Feather width is in metres and applies to actual overlaps. Consult quality.radiometry for fitted transforms and residuals. Unknown acquisition times remain null. Source RGB remains in analytical LAZ. The same optional corrected sampler feeds visualization PLY and surface pixels.
+
+Use `--derive hill elevation slope --az 315 --alt 45`, optional `--multi` and `--range 0 120`. By default all tiles share DTM extrema. Gradients are computed before tiling. Slope uses degrees from 0 to 90. NoData retains an alpha mask. The viewer composes the active surface, optional multiply hillshade and contours into a single dynamic texture. Original imagery remains embedded in GLB. The DTM triangle surface is used for picking and comparison. It is not a datum. Use the project's raw height zero while the source vertical reference is unknown.
+
+Use `-MapFile $rgbGeoTiff -Attribution $credit` with an external EPSG:3067 RGB8 north-up map. Convert indexed PNG/world-file products into a properly georeferenced RGB GeoTIFF before import. Check [MML raster map products, PNG and WMS/WMTS](https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/topographic-map-series-raster). Obtain appropriate rights and preserve credit. No online map fetching is required.
+
+### Contours and vegetation
+
+The default GeoPackage contains global 2.5 m isolines. Optional 0.5 m output requires more memory and storage. Multiples of 25, 5, 2.5 and 0.5 m receive the first matching class, including negative levels and zero. Pixel-centred DTM interpolation and absolute elevation attributes are distinct from line style. Each browser line includes class, elevation, cumulative distance for dash phase and relative XY. Lines are painted into the active surface to avoid Z-fighting. Styling is per texture pixel. No elevation smoothing or automatic simplification is applied. These are exploratory contours without formal ISOM or ISSprOM validation. Neither the 5 m grid spacing nor a requested contour interval certifies height accuracy.
+
+Open derived/contours.gpkg in [QGIS](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/supported_data.html). For [OCAD import](https://www.ocad.com/wiki/ocad/en/index.php?title=Import_Files) export selected lines to supported SHP or DXF with CRS and height fields checked. Field-check orienteering and disc golf plans before use.
+
+`--color rgb|original|class|height|intensity --scale 0.65 --opacity 0.85` sets vegetation processing. Scale is isotropic sigma in metres. Only classes 3–5 are exported. Source ordinal thinning is deterministic. These are point-derived Gaussian PLYs. Nadir colors may poorly represent understory and trunks. Camera navigation and visibility do not invoke the importer.
+
+## Local viewer and Spatial UI
+
+Run in separate terminals with the same project variable. The viewer port must be free.
+
+```powershell
+podman run --rm -p 127.0.0.1:18781:80 -v "${project}:/usr/share/nginx/html/datasets:ro" localhost/sbnorth/terrain-viewer:0.2.1
+podman run --rm -p 127.0.0.1:8090:8090 localhost/sbnorth/terrain-ui:0.2.1
+```
+
+Open http://127.0.0.1:18781 and choose **Avaa maastomalli**. Double-click to move the orbit target. Use spatial analysis for ground centering or comparison. The viewer selects up to nine nearest tiles within the specified target distance, with nearest-tile fallback. Eviction disposes mesh, material and texture resources. It retains a single geometry resolution. Open http://127.0.0.1:8090 for the Spatial UI.
+
+## Optional static distribution
+
+Review licenses before release. Every selected GLB contains the original orthophoto texture. Include only authorized tiles and layers. These commands create a three-minute local preview or a selected export in a new empty location outside the project. Neither command uploads data.
+
+```powershell
+python -B package.py $project --tiles tiles/307500_6672000 --surfaces normalized hill --contours --vegetation 5 --preview
+python -B package.py $project --tiles tiles/307500_6672000 --surfaces normalized hill --contours --vegetation 5 --out (Read-Host 'New release path')
+```
+
+Serve the resulting tree over HTTP(S) with relative paths. Use text/html, text/javascript, application/json, model/gltf-binary, image/png and application/octet-stream for PLY. Revalidate manifests and HTML. Asset URLs include content keys. Same-origin hosting is simplest. Restrict CORS to intended origins if splitting hosts. HTTP Range support is useful for large files but the current viewer fetches whole selected tiles. No server GPU, database, dynamic API or cloud service is required.
