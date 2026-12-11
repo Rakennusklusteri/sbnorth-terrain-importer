@@ -4,7 +4,7 @@ function referencePick(ray,best,depth) {
   const hit=scene.pickWithRay(ray,m=>m.isEnabled() && m.isVisible &&
     (m.metadata?.dtm || m.metadata?.spatialObject));
   const terrain=hit?.hit && (!best || hit.distance<depth);
-  if (!terrain && (!best || !anchor || mode==='inspect')) return false;
+  if (!terrain && (!best || !anchor || (mode==='inspect' && !best.l.referenceVeg))) return false;
   if (!anchor) return false;
   const V=BABYLON.Vector3;
   const point=terrain ? hit.pickedPoint : V.TransformCoordinates(best.p,best.mesh.getWorldMatrix());
@@ -23,6 +23,7 @@ function referencePick(ray,best,depth) {
     'Paikallinen ENU '+[enu.x,enu.y,enu.z].map(f).join(' '),
     dz===null?'DTM puuttuu':'Δ DTM '+f(dz)+' m'
   ].join('\n');
+  $('pickStatus').textContent=$('analysisResult').textContent.replaceAll('\n',' · ');
   if (mode==='navigate' || (mode==='ground' && ground?.hit)) {
     const {alpha,beta,radius}=camera;
     camera.inertialAlphaOffset=camera.inertialBetaOffset=camera.inertialRadiusOffset=0;

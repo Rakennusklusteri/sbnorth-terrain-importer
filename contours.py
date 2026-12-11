@@ -73,6 +73,19 @@ def split(layer,path,box):
 
 
 def main():
+    import shutil
+    import tempfile
+    from osgeo import ogr,gdal,osr
+    # SQLite in the conda build needs a writable location for its PROJ sidecars.
+    with tempfile.TemporaryDirectory() as folder:
+        shutil.copyfile('/opt/conda/share/proj/proj.db',folder+'/proj.db')
+        osr.SetPROJSearchPaths([folder])
+        osr.UseExceptions()
+        osr.SpatialReference().ImportFromEPSG(3067)
+        process()
+
+
+def process():
     from osgeo import ogr,gdal
     gdal.UseExceptions()
     ogr.UseExceptions()
