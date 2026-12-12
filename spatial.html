@@ -24,7 +24,7 @@ Käynnistä käsittely PowerShellissä valitsemalla vastaavat Windows-polut.</p>
 <label><input type="checkbox" id="mmlFine"> Lisäksi 0,5 m (ei tarkkuuslupaus)</label>
 <label><input type="checkbox" id="mmlVeg" checked> Kasvillisuus</label>
 <label>Väritys <select id="mmlColor"><option value="rgb">Ortokuva (valittu käsittely)</option><option value="original">LAZ RGB</option><option value="class">Luokka</option><option value="height">Korkeus maanpinnasta</option><option value="intensity">Intensiteetti</option></select></label>
-<label>Joka n:s piste <input id="mmlStride" type="number" min="1" value="20"></label>
+<label>Pisteväli (0 = dynaaminen, n = joka n:s) <input id="mmlStride" type="number" min="0" value="0"></label>
 <label>Koko (m) <input id="mmlScale" type="number" step=".05" value=".65"></label>
 <label>Peittävyys <input id="mmlOpacity" type="number" step=".05" value=".85"></label>
 <label>Muisti (GiB) <input id="mmlRam" type="number" min="2" max="16" value="6"></label>

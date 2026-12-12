@@ -42,7 +42,8 @@ def generate(path,raster,step,datum):
 
 def split(layer,path,box):
     l,b,r,t=box
-    layer.SetSpatialFilterRect(*box)
+    # Include points which round onto an edge in the millimetre export.
+    layer.SetSpatialFilterRect(l-.001,b-.001,r+.001,t+.001)
     with path.open('w') as stream:
         stream.write('[')
         sep=''
@@ -52,7 +53,7 @@ def split(layer,path,box):
             run=[]
             distance=0.
             for i in range(geom.GetPointCount()+1):
-                q=geom.GetPoint(i)[:2] if i<geom.GetPointCount() else None
+                q=tuple(round(v,3) for v in geom.GetPoint(i)[:2]) if i<geom.GetPointCount() else None
                 if prev:
                     hit=q and min(prev[0],q[0])<=r and max(prev[0],q[0])>=l and min(prev[1],q[1])<=t and max(prev[1],q[1])>=b
                     if hit:
@@ -118,7 +119,9 @@ def process():
     step=.5 if args.fine else 2.5
     print('Contour interval',step,'m. DTM spacing',mem.GetGeoTransform()[1],
           'm. Vertical accuracy unverified. Interpolated contours are indicative only.',flush=True)
-    key=fingerprint('contours1',sha(Path(__file__)),dtm['sha256'],s.base['vertical'],step,args.tile)
+    # Original generator revision. Only the browser split changed.
+    generator='4c40d9706f725bfd2a4e5368bf9b16a98b2554fa901debe2156b8d1281fed80f'
+    key=fingerprint('contours1',generator,dtm['sha256'],s.base['vertical'],step,args.tile)
     name='derived/contours.gpkg'
     rec=s.put(name,key,lambda p:generate(p,mem,step,s.base['vertical']),'contour')
     db=ogr.Open(str(s.root/name))
@@ -132,7 +135,7 @@ def process():
     print(counts,flush=True)
     for tile in tiles:
         box=tile['bounds']
-        s.put('derived/'+tile['tile']+'/contours.json',fingerprint(key,box),
+        s.put('derived/'+tile['tile']+'/contours.json',fingerprint(key,box,sha(Path(__file__))),
               lambda p:split(layer,p,box),'contour')
     s.prune({'contour'})
     print('peak bytes',Path('/sys/fs/cgroup/memory.peak').read_text())

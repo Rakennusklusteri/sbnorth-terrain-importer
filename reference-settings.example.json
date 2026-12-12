@@ -1,5 +1,5 @@
 {
-  "Stride": 20,
+  "Stride": 0,
   "CPUs": 4,
   "MemoryGiB": 6,
   "Fine": false,

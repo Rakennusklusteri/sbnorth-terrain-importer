@@ -52,3 +52,31 @@ Pilot tile 307500_6672000 delivered 275 contours and 44490 splats in 37.41 secon
 In-app WebGPU test with Babylon.js 9.38.0 verified a terrain pick with zero ground difference, a combined-view vegetation pick 16.59 m above the DTM and an isolated vegetation pick 20.69 m above the DTM with terrain hidden. Observed normalized imagery, shaded relief, elevation colors, solid and dashed contour overlays, and retained vegetation. Loaded tile count fell from eight to two after reducing radius from 1600 to 300 m. This checks eviction behavior, not actual GPU memory reclamation. Local static HTTP preview of nine selected files rendered one terrain tile and normalized imagery without a processing backend. The preview was temporary. The original viewer remained running independently.
 
 Known limits include no adaptive mesh LOD, no contour smoothing or simplification controls, texture-space line widths, affine quantile matching instead of arbitrary histogram transfer, RGB GeoTIFF input for optional maps, and no direct browser job execution. The mixed-scene test used generated vegetation, not a separately supplied splat-only survey. Coverage gaps in the original DTM remain. A full multi-file update is not transactional. Treat owner metadata and local control files as trusted and verify before distribution.
+
+## Phase 2.1.1 • Fiskars review
+
+Local Babylon.js 9.38.0 WebGPU browser, 1280 × 720. Tested labels from two camera directions, all classes together, blue and purple changes, fine off and reload after terrain eviction (8 → 2 → 8). Coverage gaps remain. The 5 m DTM gives indicative 0.5 m lines only. Vertical datum unconfirmed. Counts at 25 / 5 / 2.5 / 0.5 m were 1252 / 4932 / 5837 / 48748. Three near-edge mismatches disappeared after rounding before splitting. All 16808 edge vertices matched across 71 borders. The last split reused the global GeoPackage and replaced 42 strips and the manifest.
+
+Pilot tile 306000_6676500 contained 7147 / 55036 / 1362323 original RGB returns for classes 3 / 4 / 5. Strides 20, 5, 2, 1 give 71278, 284912, 712211, 1424506 points. The comparison reproduces ordinal selection from LAZ with original RGB and quantized coordinates. Production PLY color correction can differ. The fixed cell begins at 306750,6677000. Camera target 306875,6677125,82, radius 85 m, alpha −π/2, beta 1.27. The JPEG header fields are mode, stride, density, scale control and alpha. Ignore unused controls in point and contour views.
+
+| Capture | Method | Points | Control m / alpha | New bytes | ms | FPS |
+|---|---|---:|---|---:|---:|---:|
+|1|Stride 20|2291|0.65 / .85|522818|117|60|
+|2|Stride 5|9230|0.65 / .85|0|17|60|
+|3|Stride 2|23079|0.65 / .85|0|20|60|
+|4|Stride 1|46131|0.65 / .85|0|21|60|
+|5|Adaptive 100%|46131|0.30 / .70|0|33|60|
+|6|Adaptive 50%|23067|0.30 / .70|0|12|60.1|
+|8|Isotropic 100% after 5%|46131|0.30 / .70|496344|98|60|
+|9|Points|46131|default point shader|0|16|60.2|
+|10|Adaptive 20%|9228|0.30 / .70|0|6|60|
+|11|Unlocked LOD|357736|0.30 / .70|3546626|738|60|
+|12|After zoom out|337240|0.30 / .70|0|125|60|
+
+Single observations from local HTTP. Times cover block fetch through mesh submission excluding terrain, first sort and presentation. FPS is a roughly one-second render-loop sample at rest, not sustained navigation throughput. Ordinal comparison deliberately decodes the entire cell. Progressive cold payloads for 5/20/50/100% are 26474/105165/262276/522818 bytes. Decoded cache sizes were 32312/129192/322938/645834 bytes. Unlocked cache fell from 5008304 to 4721360 bytes. These exclude JS objects, staging arrays, sort workers and engine copies. Actual VRAM and total browser RAM were unavailable.
+
+Current local loader recognizes SPLAT, PLY including compressed variants, SPZ and SOG/JSON. Format recognition alone provides no spatial paging guarantee. No codec benchmark or trained-scene regression run was performed. The existing trained path is separate. Derived splats use a 32-byte upload record. Focal and alpha uniforms affect rendering only. Neither avoids downloads, retained buffers or sorting. The custom gzip increments reduce transfer and decoded residency, with the last requested block potentially partially used. Only selected points reach the active mesh. Distance caps at 250/450/650/950 m are 100/50/20/5 percent then zero. Nearest cells win under a 699050-point heuristic budget (128 MiB at 192 bytes each plus 32 MiB headroom). This cannot enforce driver allocation. Plan changes rebuild one combined mesh and dispose the previous one. Threshold crossings can still pop.
+
+Adaptive uses a 0.28–0.62 m occupancy proxy multiplied by control/0.65 and vertical ratio 1.45. This preserves more canopy detail than large fixed splats. Conventional points looked sparse. Individual trees remain indistinct and nadir RGB cannot reconstruct trunks. Prefer adaptive 100% near and 50% medium for review. Full production regeneration awaits approval.
+
+Initial free space 490388262912 bytes. Conservative contour allowance 6811021800 bytes plus 512 MiB, pilot allowance 768 MiB. The pilot packed 16146496 bytes excluding index in 61.7 seconds with 292573184 bytes cgroup peak. Cleaned all 433 owned pilot files. Final project 483 files, 1845903359 bytes, free 490233942016 bytes. No production vegetation replacement. Seventeen unit tests passed including prefix conservation, millimetre border handling and selective static export. The production progressive refresh across all tiles remains untested.

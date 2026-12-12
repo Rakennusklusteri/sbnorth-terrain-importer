@@ -19,10 +19,12 @@ def export(root,viewer,out,selection,surfaces,vegetation,contours):
     doc={k:source[k] for k in ('schema','version','horizontal','vertical','origin','grid','pixels','transform','license','attribution')}
     doc['id']='published'
     doc['layers']=[]
+    if contours:
+        doc['quality']={k:source['quality'][k] for k in ('contourCounts','step') if k in source.get('quality',{})}
     files={}
     def include(rec,suffix):
         name=rec['file']
-        if not name.endswith(suffix) or not name.startswith(('derived/tiles/','tiles/')):
+        if not name.endswith(suffix) or not name.startswith(('derived/tiles/','derived/vegetation/tiles/','tiles/')):
             raise ValueError('Invalid asset')
         files['datasets/'+name]=verified(name,rec['sha256'])
         return {k:rec[k] for k in ('file','sha256','count') if k in rec}
@@ -33,6 +35,14 @@ def export(root,viewer,out,selection,surfaces,vegetation,contours):
         row.update(include(t,'.glb'))
         row['surfaces']={k:include(t['surfaces'][k],'.png') for k in surfaces}
         row['vegetation']={k:include(t['vegetation'][k],'.ply') for k in vegetation if k in t.get('vegetation',{})}
+        if vegetation and 'forest' in t:
+            forest=t['forest']
+            cells=[c for c in forest['cells'] if str(c['code']) in vegetation]
+            for c in cells:
+                for block in c['blocks']:
+                    include(block,'.bin')
+            row['forest']={k:forest[k] for k in ('schema','origin','bounds','record','levels','tile')}
+            row['forest']['cells']=cells
         if contours:
             row['contours']=include(t['contours'],'.json')
         doc['layers'].append(row)

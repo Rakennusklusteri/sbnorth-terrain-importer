@@ -10,7 +10,7 @@ for image in ('contours','reference','terrain-importer','terrain-viewer','terrai
     comps=[{k:v for k,v in c.items() if k in ('type','bom-ref','name','version','purl','licenses','cpe')}
            for c in report['components'] if c['type']!='file']
     metadata=report['metadata']
-    metadata['component']['name']='localhost/sbnorth/'+image+':0.2.1'
+    metadata['component']['name']='localhost/sbnorth/'+image+(':0.2.1' if image=='terrain-importer' else ':0.2.1.1')
     metadata['properties']=[p for p in metadata.get('properties',[]) if '@' not in p['value']]
     published={k:report[k] for k in ('bomFormat','specVersion','serialNumber','version')}
     published.update(metadata=metadata,components=comps)

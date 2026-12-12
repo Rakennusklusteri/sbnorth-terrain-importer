@@ -7,6 +7,7 @@ if ($WithUI) {
 }
 foreach ($name in $targets.Keys) {
     $file=Join-Path $PSScriptRoot $targets[$name]
-    podman build --pull=never --network none -f $file -t "localhost/sbnorth/${name}:0.2.1" $PSScriptRoot
+    $version=if($name -eq 'terrain-importer'){'0.2.1'}else{'0.2.1.1'}
+    podman build --pull=never --network none -f $file -t "localhost/sbnorth/${name}:$version" $PSScriptRoot
     if ($LASTEXITCODE) {throw "Build failed for $name"}
 }

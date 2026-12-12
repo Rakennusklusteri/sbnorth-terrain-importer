@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:11135be5-7d6e-414c-871e-ef9cb687a9e7",
+  "serialNumber": "urn:uuid:bfc64bc6-0505-46e0-97f8-2c2036952263",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-11T22:44:21Z",
+    "timestamp": "2026-12-12T06:49:27Z",
     "tools": {
       "components": [
         {
@@ -16,10 +16,10 @@
       ]
     },
     "component": {
-      "bom-ref": "5a674c85e47e126d",
+      "bom-ref": "0565c2848cb18085",
       "type": "container",
-      "name": "localhost/sbnorth/contours:0.2.1",
-      "version": "sha256:e05c410b537ba0b63d3bc978dc01c5d2352956d1927caaef97581eaac6422959"
+      "name": "localhost/sbnorth/contours:0.2.1.1",
+      "version": "sha256:ca05bab2e08ce57e758a84062bcf3cf0370996f7a2a7706199ec0b0e2c0881af"
     },
     "properties": [
       {

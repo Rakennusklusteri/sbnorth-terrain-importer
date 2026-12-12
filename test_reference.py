@@ -34,6 +34,32 @@ class Lifecycle(unittest.TestCase):
         Store(self.root).prune({'t'})
         self.assertFalse((self.root/name).exists())
 
+    def test_progressive_export(self):
+        from export_static import export
+        def put(name):
+            return self.store.put(name,'key',lambda p:p.write_bytes(b'asset'),'vegetation')
+        viewer=self.root/'viewer'
+        (viewer/'lib').mkdir(parents=True)
+        for file in ('index.html','lib/babylon.js','lib/babylonjs.loaders.min.js'):
+            (viewer/file).write_bytes(b'test')
+        tile=dict(tile='tiles/0_0',id='a',type='terrain',geometry='mesh',format='GLB',bounds=[0,0,250,250])
+        from assets import sha
+        glb=self.root/'tiles/0_0/terrain.glb'
+        glb.parent.mkdir(parents=True)
+        glb.write_bytes(b'mesh')
+        tile.update(file='tiles/0_0/terrain.glb',sha256=sha(glb))
+        cells=[dict(code=k,blocks=[put(f'derived/vegetation/tiles/0_0/{k}.bin')]) for k in (3,5)]
+        tile['forest']=dict(schema='sbnorth.forest/1',origin=[1,2,3],bounds=tile['bounds'],
+                            record=14,levels=[5,20,50,100],tile=tile['tile'],cells=cells)
+        doc=dict.fromkeys('schema version horizontal vertical origin grid pixels transform license attribution'.split())
+        doc['layers']=[tile]
+        self.store.put('reference.json','key',lambda p:p.write_text(json.dumps(doc)),'reference')
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/'public'
+            export(self.root,viewer,out,[tile['tile']],[],['5'],False)
+            self.assertEqual([p.name for p in out.rglob('*.bin')],['5.bin'])
+            self.assertEqual(len(json.loads((out/'datasets/reference.json').read_bytes())['layers'][0]['forest']['cells']),1)
+
     def test_capacity(self):
         with self.assertRaises(OSError):
             Store(self.root,2**64)

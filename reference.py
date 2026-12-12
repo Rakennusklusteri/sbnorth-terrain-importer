@@ -133,7 +133,16 @@ def build(s,a,stack):
                 row=np.rint((s.base['extent'][3]-t+(np.arange(n+2)-.5)*(t-b)/n)/step).astype(int)
                 png(p,rasters[kind][:,row.clip(0,z.shape[0]-1)[:,None],col.clip(0,z.shape[1]-1)])
             surfaces[kind]=s.put(folder+kind+'.png',fingerprint(kind,'1',options[kind],dtm['sha256'],box,n),write,'surface')
-    if a.vegetation:
+    if a.vegetation and not a.stride:
+        from progressive import generate
+        if a.color not in ('rgb','original'):
+            raise ValueError('Progressive blocks require rgb or original color')
+        def sample(xyz):
+            return corrected(m,model,xyz[:,0],xyz[:,1],a.blend)
+        for tile in tiles:
+            tile['forest']=generate(s,tile,'vegetation',sample if a.color=='rgb' else None,
+                                    rgbkey if a.color=='rgb' else None)
+    elif a.vegetation:
         from vegetation import generate
         generate(s,tiles,m,model,rgbkey,a)
     if a.contours:
@@ -150,9 +159,14 @@ def build(s,a,stack):
     if a.map:
         doc['map']=dict(file=a.map,attribution=a.attribution,sha256=mapkey)
     if a.contours:
+        import sqlite3
+        with sqlite3.connect('file:/project/derived/contours.gpkg?immutable=1',uri=True) as db:
+            counts=dict(db.execute('select class,count(*) from contours group by class'))
+        doc['quality']['contourCounts']=counts
+        config['fine']=bool(counts.get('fine'))
         doc['contourSource']=s.files['derived/contours.gpkg']['sha256']
     def publish(path):
-        doc['history']=[dict(software='sbnorth-reference',version='0.2.1',time=now(),image=os.getenv('IMAGE_ID'))]
+        doc['history']=[dict(software='sbnorth-reference',version='0.2.1.1',time=now(),image=os.getenv('IMAGE_ID'))]
         path.write_text(json.dumps(doc,indent=2,allow_nan=False))
     s.put('reference.json',fingerprint('ref1',doc),publish,'reference')
     s.prune({'surface','vegetation'} if a.contours else {'surface','vegetation','contour'})
@@ -173,12 +187,12 @@ if __name__=='__main__':
     p.add_argument('--attribution')
     p.add_argument('--contours',action='store_true')
     p.add_argument('--vegetation',action='store_true')
-    p.add_argument('--stride',type=int,default=20)
+    p.add_argument('--stride',type=int,default=0)
     p.add_argument('--scale',type=float,default=.65)
     p.add_argument('--opacity',type=float,default=.85)
     p.add_argument('--color',choices=['rgb','original','class','intensity','height'],default='rgb')
     a=p.parse_args()
-    if not (0<=a.strength<=1 and 0<=a.blend<=500 and 0<a.scale<10 and 0<a.opacity<1 and a.stride>=1
+    if not (0<=a.strength<=1 and 0<=a.blend<=500 and 0<a.scale<10 and 0<a.opacity<1 and a.stride>=0
             and 0<=a.alt<=90 and 0<=a.az<=360 and (not a.range or a.range[0]<a.range[1])):
         p.error('Invalid parameters')
     if a.map and (Path(a.map).name!=a.map or not a.attribution):

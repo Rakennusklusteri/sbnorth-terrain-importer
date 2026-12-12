@@ -3,7 +3,8 @@ $ErrorActionPreference='Stop'
 $folder=Join-Path $PSScriptRoot 'audit'
 [IO.Directory]::CreateDirectory($folder) | Out-Null
 foreach($name in $Images){
-    $image="localhost/sbnorth/${name}:0.2.1"
+    $version=if($name -eq 'terrain-importer'){'0.2.1'}else{'0.2.1.1'}
+    $image="localhost/sbnorth/${name}:$version"
     $archive=Join-Path $folder ("scan-"+[guid]::NewGuid().ToString('N')+'.tar')
     $size=podman image inspect --format '{{.Size}}' $image
     if($LASTEXITCODE){throw 'Image missing'}

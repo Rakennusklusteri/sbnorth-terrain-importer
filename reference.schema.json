@@ -73,6 +73,29 @@
               "$ref": "#/$defs/asset"
             }
           },
+          "forest": {
+            "type": "object",
+            "required": ["schema","origin","record","levels","cells"],
+            "properties": {
+              "schema": {"const":"sbnorth.forest/1"},
+              "record": {"const":14},
+              "levels": {"const":[5,20,50,100]},
+              "cells": {"type":"array","items":{
+                "type":"object","required":["x","y","code","count","blocks"],
+                "properties":{
+                  "code":{"enum":[3,4,5]},
+                  "blocks":{"type":"array","items":{
+                    "type":"object","required":["file","sha256","level","count","size"],
+                    "properties":{
+                      "level":{"enum":[5,20,50,100]},
+                      "count":{"type":"integer","minimum":1},
+                      "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}
+                    }
+                  }}
+                }
+              }}
+            }
+          },
           "contours": {
             "$ref": "#/$defs/asset"
           }

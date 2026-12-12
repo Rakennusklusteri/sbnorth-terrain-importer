@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:28b2feff-797b-43a0-b2d5-0d0beb32ae51",
+  "serialNumber": "urn:uuid:2d245b16-02d6-4bae-b1da-21f2d5bf8d2a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-11T22:44:01Z",
+    "timestamp": "2026-12-12T06:49:05Z",
     "tools": {
       "components": [
         {
@@ -16,10 +16,10 @@
       ]
     },
     "component": {
-      "bom-ref": "5e5762c3a45c5476",
+      "bom-ref": "f85d51cf9c4ef5cf",
       "type": "container",
-      "name": "localhost/sbnorth/terrain-ui:0.2.1",
-      "version": "sha256:4918d266d0b62dd64f05c5dd494f2d795fdcf1a13baa4ece694d830d7423e40c"
+      "name": "localhost/sbnorth/terrain-ui:0.2.1.1",
+      "version": "sha256:6c3824e55b17c111fac1dab2affd5fde61c4f7c09d561cd6e6e90f4515608d7e"
     },
     "properties": [
       {

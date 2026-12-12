@@ -21,7 +21,7 @@ if __name__=='__main__':
     a=p.parse_args()
     with TemporaryDirectory() as work:
         viewer=Path(work)/'viewer'
-        cid=podman('create','--pull','never','localhost/sbnorth/terrain-viewer:0.2.1')
+        cid=podman('create','--pull','never','localhost/sbnorth/terrain-viewer:0.2.1.1')
         try:
             podman('cp',cid+':/usr/share/nginx/html',str(viewer))
         finally:
